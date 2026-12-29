@@ -27,7 +27,7 @@ const pickEdge = () => {
   for (let el = current; el && el !== stage; el = el.offsetParent) x += el.offsetLeft;
   return x;
 };
-function placeLeader(run, quick) {
+function placeLeader(run) {
   if (getComputedStyle(leader).display === 'none') return;
   const s = stage.getBoundingClientRect(), p = current.getBoundingClientRect();
   // the name slides 16px as it is chosen, so measure where it will come to rest
@@ -40,14 +40,11 @@ function placeLeader(run, quick) {
   moves = [];
   line.style.transform = ring.style.transform = '';
   if (!run || still.matches) return;
-  moves.push(animate(ring, { transform: [`translateY(${from - y}px)`, 'translateY(0px)'] }, { duration: quick ? 0.14 : 0.2, ease: TRAVEL }));
-  // in the quick run the line stays drawn and only moves from name to name
-  if (!quick) moves.push(
-    animate(line, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.22, delay: 0.1, ease: TRAVEL }),
-  );
+  moves.push(animate(ring, { transform: [`translateY(${from - y}px)`, 'translateY(0px)'] }, { duration: 0.2, ease: TRAVEL }));
+  moves.push(animate(line, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.22, delay: 0.1, ease: TRAVEL }));
 }
 
-function select(pick, quick) {
+function select(pick) {
   if (pick === current) return;
   current.classList.remove('on');
   pick.classList.add('on');
@@ -56,7 +53,7 @@ function select(pick, quick) {
   const photo = $('#photo-' + pick.dataset.photo);
   photo.style.zIndex = ++top;
   photo.classList.add('shown');
-  placeLeader(true, quick);
+  placeLeader(true);
 }
 
 let firstTap = false;
@@ -109,25 +106,25 @@ opened.then(() => {
   new ResizeObserver(() => { if (!first) placeLeader(false); first = false; }).observe(stage);
 });
 
-/* ---------- Once everything has loaded, the names light up in a quick run ----------
-   It shows that they respond. Only for someone arriving from elsewhere, and it
-   stops at their first move. */
+/* ---------- Once the page has opened, the other names light up in turn ----------
+   Only the names move. The chosen project keeps its colour, line, photo and text.
+   Any input ends the run. */
 async function demonstrate() {
   if (still.matches || document.hidden || scrollY > 40 || location.hash || document.referrer.startsWith(location.origin)) return;
-  let stopped = false;
-  const stop = () => { stopped = true; };
+  let stopped = false, lit = null;
+  const light = (name) => { lit?.classList.remove('lit'); lit = name; lit?.classList.add('lit'); };
+  const stop = () => { stopped = true; light(null); };
   $('.lists').addEventListener('pointerenter', stop, { once: true });
   for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(type, stop, { once: true, passive: true });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const names = $$('.list:not([hidden]) .pick');
-  // every photo has to be ready, or the run would show gaps
-  await Promise.race([Promise.all(names.map((n) => $('#photo-' + n.dataset.photo).decode?.().catch(() => {}))), wait(5000).then(stop)]);
+  if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
   await wait(350);
-  for (const name of [...names.slice(1), names[0]]) {
+  for (const name of $$('.list:not([hidden]) .pick:not(.on)')) {
     if (stopped) return;
-    select(name, true);
+    light(name);
     await wait(230);
   }
+  light(null);
 }
 opened.then(demonstrate);
 
