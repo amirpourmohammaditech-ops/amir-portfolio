@@ -56,9 +56,10 @@ h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--qu
 .pick{padding:6px 0;line-height:1.05;letter-spacing:-.04em;font-weight:600;text-decoration:none;color:var(--paper);transition:color .08s linear}
 .pick.on{color:var(--orange)}
 .about-pick{max-width:32em;min-height:3.2em}
-.photos{position:relative;overflow:hidden;background:var(--navy)}
+.photos{position:relative;isolation:isolate;overflow:hidden;background:var(--navy)}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .empty{display:grid;place-items:center;padding:24px;text-align:center;background:var(--navy);color:var(--quiet);font:400 14px/1.5 var(--font-mono)}
+.empty:not(.shown){visibility:hidden}
 .leader{position:absolute;left:0;top:0;height:0;z-index:3;pointer-events:none}
 .leader i{position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--orange);transform-origin:left}
 .leader b{position:absolute;right:-9px;top:-9px;width:18px;height:18px;border:5px solid var(--orange);border-radius:50%;background:var(--ground)}
@@ -220,5 +221,12 @@ footer h2{font-size:24px;line-height:1.3;letter-spacing:-.01em;margin-bottom:16p
   .loop li:nth-child(3){bottom:30%}
   .loop li:nth-child(4){bottom:30%}
   footer{grid-template-columns:minmax(0,1fr)}
+}
+/* Small phones: the circuit's steps sit below it as a list */
+@media (max-width:480px){
+  .logo img{width:min(184px,44vw)}
+  .loop ol{position:static;display:grid;gap:14px;margin-top:28px;font-size:16px}
+  .loop li,.loop li:nth-child(n){position:static;width:auto;text-align:left}
+  .loop strong{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -45,6 +45,7 @@ function select(pick) {
   text.textContent = pick.dataset.text;
   const photo = $('#photo-' + pick.dataset.photo);
   photo.style.zIndex = ++top;
+  photo.classList.add('shown');
   if (!still.matches) animate(photo, { clipPath: [up ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', 'inset(0 0 0% 0)'] }, { duration: 0.34, ease: TRAVEL });
   placeLeader(true);
 }

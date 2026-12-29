@@ -20,6 +20,7 @@ Then open <http://localhost:8000>.
 | `projects/` | One page per build, plus `project-template.html` |
 | `css/site.css` | Colors, type, header and homepage |
 | `css/page.css` | Project pages, privacy, licenses and 404 |
+| `css/no-script.css` | What people without JavaScript see |
 | `js/site.js` | Project index, photo shutter, opening demonstration |
 | `js/assembly.js` | The 3D viewer and its scroll sequence |
 | `js/models.js` | The four 3D models |
