@@ -6,11 +6,11 @@
 <meta name="referrer" content="same-origin">
 <title>Robot Tour v2 | amirtechlab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Robot Tour v2: an Arduino maze robot with a 3D-printed front guide and a BNO055 orientation sensor.">
+<meta name="description" content="Robot Tour v2: an Arduino maze robot with a BNO055 orientation sensor and 3D-printed arms for pushing water bottles.">
 <meta name="theme-color" content="#07161C">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Robot Tour v2 | amirtechlab">
-<meta property="og:description" content="Robot Tour v2: an Arduino maze robot with a 3D-printed front guide and a BNO055 orientation sensor.">
+<meta property="og:description" content="Robot Tour v2: an Arduino maze robot with a BNO055 orientation sensor and 3D-printed arms for pushing water bottles.">
 <meta property="og:image" content="https://amirtechlab.dev/images/robot-tour-v2-final.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -42,7 +42,7 @@
   <section class="cover">
     <div class="say">
       <h1>Robot Tour v2</h1>
-      <p class="sum">An Arduino maze robot with a 3D-printed front guide and an orientation sensor.</p>
+      <p class="sum">An Arduino maze robot with an orientation sensor and 3D-printed arms for pushing water bottles.</p>
       <dl>
         <div><dt>Steers with</dt><dd>BNO055 sensor</dd></div>
         <div><dt>Moves with</dt><dd>2 TT motors, encoders</dd></div>
@@ -53,7 +53,7 @@
         <a href="#assembly">Take it apart in 3D</a>
       </p>
     </div>
-    <div class="show"><img src="../images/robot-tour-v2-final.jpg" alt="Orange 3D-printed robot with a long front guide arm, an Arduino Uno, a breadboard and loops of jumper wire on a cutting mat." width="1600" height="1200" style="object-position:58% 60%"></div>
+    <div class="show"><img src="../images/robot-tour-v2-final.jpg" alt="Orange 3D-printed robot with two long front arms, an Arduino Uno, a breadboard and loops of jumper wire on a cutting mat." width="1600" height="1200" style="object-position:58% 60%"></div>
   </section>
 
   <section class="step" id="problem">
@@ -62,7 +62,7 @@
       <p>Robot Tour v1 could drive and turn, but small errors in each turn added up and it missed the target. v2 needed tighter control.</p>
       <p>Robot Tour is a Science Olympiad event: drive a course and stop on a target point. I also wanted to learn how to use an orientation sensor.</p>
     </div>
-    <div class="show"><a href="../images/robot-tour-v2-front.jpg" data-zoom><img src="../images/robot-tour-v2-front.jpg" alt="Front view showing the U-shaped printed guide." width="1600" height="1200" loading="lazy" style="object-position:47% 50%;"></a></div>
+    <div class="show"><a href="../images/robot-tour-v2-front.jpg" data-zoom><img src="../images/robot-tour-v2-front.jpg" alt="Front view showing the two printed arms that push water bottles." width="1600" height="1200" loading="lazy" style="object-position:47% 50%;"></a></div>
   </section>
   <section class="step" id="testing">
     <div class="say">
@@ -82,7 +82,7 @@
   <section class="step" id="changed">
     <div class="say">
       <h2>What I changed</h2>
-      <p>v1 turned on timing alone, which drifted. v2 checks its real heading with a BNO055 sensor and corrects itself. I also added the guide arm and cleaned up the wiring.</p>
+      <p>v1 turned on timing alone, which drifted. v2 checks its real heading with a BNO055 sensor and corrects itself. I also added front arms to push water bottles and cleaned up the wiring.</p>
     </div>
     <div class="show"><a href="../images/electric-vehicle-v2-cad.jpg" data-zoom class="cad"><img src="../images/electric-vehicle-v2-cad.jpg" alt="CAD model of the printed chassis: a flat base with bracket walls and a curved cutout on one end." width="907" height="723" loading="lazy"></a></div>
   </section>
@@ -119,7 +119,7 @@
       <table class="kit"><tbody>
         <tr><th scope="row">Microcontroller</th><td>Arduino Uno (Elegoo)</td></tr>
         <tr><th scope="row">Drive</th><td>2× TT gear motors with built-in encoders and yellow-hub wheels</td></tr>
-        <tr><th scope="row">Structure</th><td>3D-printed chassis with an extended front guide arm</td></tr>
+        <tr><th scope="row">Structure</th><td>3D-printed chassis with front arms for pushing water bottles</td></tr>
         <tr><th scope="row">Prototyping</th><td>Half-size breadboard + jumper wires</td></tr>
         <tr><th scope="row">Input</th><td>Momentary push button (start/control)</td></tr>
         <tr><th scope="row">Orientation sensor</th><td>BNO055 9-axis IMU (heading/turns)</td></tr>

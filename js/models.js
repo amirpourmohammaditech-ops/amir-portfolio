@@ -144,7 +144,7 @@ export const MODELS = {
     name: 'Robot Tour v2',
     tall: [150, 330], wide: [270, 400], aim: [30, 108],
     parts: {
-      chassis: ['Chassis', '3D-printed, with front guide', 'right', [0, 0, 0], [122, 34, 34]],
+      chassis: ['Chassis', '3D-printed, with front arms', 'right', [0, 0, 0], [122, 34, 34]],
       battery: ['Battery pack', '8 AA', 'left', [0, 46, 0], [-50, 34, 20]],
       motors: ['TT gear motors', 'With encoders', 'right', [0, 0, 0], [26, 33, 48]],
       wheels: ['Wheels', '', 'left', [0, 0, 0], [-22, 33, -92]],
