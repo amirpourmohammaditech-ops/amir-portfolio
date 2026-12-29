@@ -4,7 +4,7 @@ import { initHow } from './how.js';
 import { build } from './build.js';
 import { uncover } from './uncover.js';
 import { wireTheme } from './theme.js';
-import { plotOnArrival, replot } from './plot.js';
+import { plotOnArrival } from './plot.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -53,7 +53,6 @@ function select(pick) {
   pick.classList.add('on');
   current = pick;
   text.textContent = pick.dataset.text;
-  replot(text);
   const photo = $('#photo-' + pick.dataset.photo);
   photo.style.zIndex = ++top;
   photo.classList.add('shown');

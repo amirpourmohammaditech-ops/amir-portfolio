@@ -51,7 +51,7 @@ h2{font-size:clamp(1.75rem,3vw,2.75rem);line-height:1.08;letter-spacing:-.03em;f
 .theme{display:grid;place-items:center;width:44px;height:44px;margin:0 -12px 0 -16px}
 .theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75}
 .theme:hover{color:var(--hot)}
-[data-theme=light] .logo .on-dark,:root:not([data-theme=light]) .logo .on-light{display:none}
+[data-theme=light] .on-dark,:root:not([data-theme=light]) .on-light{display:none}
 .switch{position:relative;width:34px;height:18px;border:1px solid var(--quiet)}
 .switch::after{content:"";position:absolute;inset:2px auto 2px 2px;width:12px;background:var(--quiet);transition:transform .09s linear,background-color .09s linear}
 [aria-checked=true] .switch{border-color:var(--orange)}
@@ -70,7 +70,12 @@ h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--qu
 .list{display:flex;flex-direction:column;align-items:flex-start}
 .pick{padding:8px 0;line-height:1.05;letter-spacing:-.04em;font-weight:600;text-decoration:none;color:var(--text);transition:color .08s linear,transform .2s var(--travel)}
 .pick.on{color:var(--hot);transform:translateX(16px)}
-.about-pick{max-width:32em;min-height:3.2em}
+.about-pick{max-width:30em;text-wrap:balance;min-height:2.8em;font-size:clamp(20px,1.75vw,28px);line-height:1.4}
+/* The logo mark. Its file has built-in margins, pulled back here so the drawing lines up with the text. */
+.mark{--h:clamp(104px,18vh,208px);height:var(--h);margin:calc(var(--h)*-.1) 0 calc(var(--h)*-.1) calc(var(--h)*-.1)}
+.mark img{display:block;height:100%;width:auto}
+@media (max-height:849px){.mark{display:none}}
+@media (max-height:739px) and (min-width:901px){.stage{min-height:560px}.index{gap:16px;padding-block:24px}.tabs{margin-bottom:8px}}
 .photos{position:relative;isolation:isolate;overflow:hidden;background:var(--panel)}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .empty{display:grid;place-items:center;padding:24px;text-align:center;background:var(--panel);color:var(--quiet);font:400 14px/1.5 var(--font-mono)}
@@ -88,6 +93,7 @@ h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--qu
 .covered :is(.photos,.lead-photo){clip-path:inset(0 0 100% 0)}
 @keyframes plot{from{clip-path:inset(-10% 100% -20% 0)}to{clip-path:inset(-10% -5% -20% 0)}}
 .play :is(.logo,.index h1,.tabs [role=tab],.opening h1,.opening div,.plain h1){animation:plot .5s var(--travel) backwards}
+.play .mark{animation:plot .8s var(--travel) backwards}
 .play .index h1{animation-delay:.08s}
 .play .tabs [role=tab]{animation-delay:.14s}
 .play #list-olympiad .pick{animation:plot .55s var(--travel) backwards}
@@ -215,6 +221,7 @@ footer h2{font-size:24px;line-height:1.3;letter-spacing:-.01em;margin-bottom:16p
   .bar nav{display:none}
   .stage{grid-template-columns:minmax(0,1fr);height:auto;max-height:none}
   .index{padding:32px var(--pad) 0;gap:24px}
+  .mark{display:none}
   .stage{min-height:0}
   .photos{order:-1;height:36svh}
   .rig .hint{display:none}
