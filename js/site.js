@@ -2,7 +2,6 @@ import { animate } from '../vendor/motion-mini.min.js';
 import { sound, wireSound } from './sound.js';
 import { initHow } from './how.js';
 import { build } from './build.js';
-import { uncover } from './uncover.js';
 import { wireTheme } from './theme.js';
 import { plotOnArrival } from './plot.js';
 
@@ -16,7 +15,7 @@ wireSound($('#sound'));
 wireTheme($('#theme'), sound);
 plotOnArrival($$('main h2, footer h2'));
 
-/* ---------- Project index: highlight a name, the shutter brings in its photo ---------- */
+/* ---------- Project index: highlight a name to show its photo ---------- */
 const stage = $('.stage'), photos = $('.photos'), leader = $('#leader');
 const line = $('i', leader), ring = $('b', leader);
 const text = $('#pick-text');
@@ -48,7 +47,6 @@ function placeLeader(run) {
 
 function select(pick) {
   if (pick === current) return;
-  const up = pick.getBoundingClientRect().top < current.getBoundingClientRect().top;
   current.classList.remove('on');
   pick.classList.add('on');
   current = pick;
@@ -56,7 +54,6 @@ function select(pick) {
   const photo = $('#photo-' + pick.dataset.photo);
   photo.style.zIndex = ++top;
   photo.classList.add('shown');
-  if (!still.matches) animate(photo, { clipPath: [up ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', 'inset(0 0 0% 0)'] }, { duration: 0.34, ease: TRAVEL });
   placeLeader(true);
 }
 
@@ -101,7 +98,8 @@ tabs.forEach((tab, i) => {
     openTab(next);
   });
 });
-const opened = Promise.all([document.fonts.ready, uncover(photos, $('#photo-' + current.dataset.photo))]);
+// The line to the photo is drawn once the names have been
+const opened = Promise.all([document.fonts.ready, new Promise((r) => setTimeout(r, still.matches ? 0 : 900))]);
 opened.then(() => {
   leader.classList.add('set');
   placeLeader(true);

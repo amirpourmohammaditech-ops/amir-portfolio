@@ -89,8 +89,7 @@ h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--qu
 .ghost.on{opacity:1}
 .ghost path{fill:var(--text);stroke:var(--ground);stroke-width:1.5;stroke-linejoin:round}
 
-/* ---- Opening: the words are plotted left to right, then the photo opens ---- */
-.covered :is(.photos,.lead-photo){clip-path:inset(0 0 100% 0)}
+/* ---- Opening: the words are plotted left to right ---- */
 @keyframes plot{from{clip-path:inset(-10% 100% -20% 0)}to{clip-path:inset(-10% -5% -20% 0)}}
 .play :is(.logo,.index h1,.tabs [role=tab],.opening h1,.opening div,.plain h1){animation:plot .5s var(--travel) backwards}
 .play .mark{animation:plot .8s var(--travel) backwards}
