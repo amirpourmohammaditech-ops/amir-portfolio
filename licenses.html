@@ -20,7 +20,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="logo" href="index.html" aria-label="amirtechlab home"><img src="images/amirtechlab-logo-horizontal-dark.svg" alt="amirtechlab" width="620" height="114"></a>
+  <a class="logo" href="index.html" aria-label="amirtechlab home"><img class="on-dark" src="images/amirtechlab-logo-horizontal-dark.svg" alt="" width="620" height="114"><img class="on-light" src="images/amirtechlab-logo-horizontal-primary.svg" alt="" width="620" height="114"></a>
   <nav aria-label="Main">
     <a href="index.html#projects">Projects</a>
     <a href="index.html#specs">Specs</a>
@@ -28,6 +28,7 @@
     <a href="index.html#contact">Contact</a>
   </nav>
   <button class="sound" id="sound" type="button" role="switch" aria-checked="false">Sound<span class="switch" aria-hidden="true"></span></button>
+  <button class="theme" id="theme" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </header>
 <main id="main" class="doc">
   <h1>Licenses</h1>
@@ -56,6 +57,7 @@
 </main>
 <nav class="legal" aria-label="Legal">
   <p>© 2026 Amir Pourmohammadi</p>
+  <p><a class="top-link" href="#top">Back to top</a></p>
   <p><a href="privacy.html">Privacy</a> <a href="licenses.html">Licenses</a></p>
 </nav>
 </body>

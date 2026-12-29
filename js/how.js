@@ -2,6 +2,7 @@
 // rt2 corrects its heading with a sensor. ev2 evens out its wheels with encoders.
 // Both v1 builds are timed: they run for a set time and nothing measures the result.
 import { build, wireChooser } from './build.js';
+import { replot } from './plot.js';
 
 const CLOSED = 'M70 40 H540 L600 100 V360 L540 420 H100 L40 360 V70 L70 40 Z';
 const OPEN = 'M70 40 H540 L600 100 V360 L540 420';
@@ -271,6 +272,8 @@ export function initHow({ still, sound }) {
   const seen = () => { const b = section.getBoundingClientRect(); return b.top < innerHeight * 0.7 && b.bottom > innerHeight * 0.3; };
   build.onChange((id) => {
     show(id);
+    replot($('how-title'));
+    replot($('how-lead'));
     if (seen() && !still.matches) { quiet = false; run = gsap.delayedCall(0.3, go); }
   });
   show(build.id);

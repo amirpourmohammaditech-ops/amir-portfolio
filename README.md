@@ -26,6 +26,8 @@ Then open <http://localhost:8000>.
 | `js/models.js` | The four 3D models |
 | `js/how.js` | The "how it works" simulations |
 | `js/sound.js` | All interface sounds |
+| `js/theme.js` | Light and dark mode |
+| `js/plot.js` | Text movement |
 | `js/build.js` | The build shared by the 3D view and the diagrams |
 | `js/page.js` | Sound switch and large photos on project pages |
 | `js/intro.js`, `js/uncover.js` | The opening movement |
@@ -37,7 +39,8 @@ Then open <http://localhost:8000>.
 
 - **Words:** open the HTML file and type over them. Text still to be written is in `[square brackets]`.
 - **Words in the diagrams:** the `INFO` list at the top of `js/how.js`.
-- **Colors:** the variables at the top of `css/site.css`.
+- **Colors:** the variables at the top of `css/site.css`. Light mode has its own set just below. The 3D line drawing's colors are in `INK` in `js/assembly.js`.
+- **Spacing:** use 8, 16, 24, 32 or 48px, and `--section` between sections.
 - **Photos:** replace the file in `images/` and keep its name.
 - **The hidden tabs:** Personal projects and Science experiments are hidden in `index.html`. Delete the word `hidden` from a tab's button to show it.
 - **A new project:** copy `projects/project-template.html`, then add the project to a list in `index.html`. The steps are in a comment in each file.
@@ -60,7 +63,7 @@ The models are simplified and estimated from photos, not exported from CAD. Dime
 The site has no accounts, forms, analytics, cookies or third-party requests. Keep it that way:
 
 - Every page carries a Content-Security-Policy that blocks anything not served from this site, and blocks scripts from sending data at all. An embed or outside font will not load.
-- The only thing stored is the sound setting, in `sessionStorage`, cleared when the tab closes.
+- Two settings are stored on the visitor's device, and only if they use them: sound, in `sessionStorage`, and light mode, in `localStorage`.
 - `privacy.html` describes this. Update it if the site's behavior or host changes.
 - Before adding photos or videos, remove their location, date and device details.
 

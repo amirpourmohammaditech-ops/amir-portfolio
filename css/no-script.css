@@ -1,5 +1,5 @@
 /* Without JavaScript: a photo in place of the 3D view, and no empty controls */
 .assembly{height:auto}
-.rig{position:relative;top:0;height:auto;padding:90px var(--pad) clamp(72px,12vh,140px)}
+.rig{position:relative;top:0;height:auto;padding:88px var(--pad) var(--section)}
 .fallback{display:block;width:100%;max-height:80vh;object-fit:cover}
-.view,.hint,.apart,.how,.sound,.how-to,.leader{display:none!important}
+.view,.hint,.apart,.how,.sound,.theme,.leader{display:none!important}

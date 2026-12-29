@@ -3,6 +3,8 @@ import { sound, wireSound } from './sound.js';
 import { initHow } from './how.js';
 import { build } from './build.js';
 import { uncover } from './uncover.js';
+import { wireTheme } from './theme.js';
+import { plotOnArrival, replot } from './plot.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -11,6 +13,8 @@ const TRAVEL = [0.2, 0, 0, 1];
 
 gsap.registerPlugin(ScrollTrigger);
 wireSound($('#sound'));
+wireTheme($('#theme'), sound);
+plotOnArrival($$('main h2, footer h2'));
 
 /* ---------- Project index: highlight a name, the shutter brings in its photo ---------- */
 const stage = $('.stage'), photos = $('.photos'), leader = $('#leader');
@@ -18,10 +22,16 @@ const line = $('i', leader), ring = $('b', leader);
 const text = $('#pick-text');
 let current = $('.pick.on'), top = 1, moves = [];
 
+const pickEdge = () => {
+  let x = current.offsetWidth + 16;
+  for (let el = current; el && el !== stage; el = el.offsetParent) x += el.offsetLeft;
+  return x;
+};
 function placeLeader(run) {
   if (getComputedStyle(leader).display === 'none') return;
   const s = stage.getBoundingClientRect(), p = current.getBoundingClientRect();
-  const x = p.right - s.left + 18, end = photos.getBoundingClientRect().left - s.left;
+  // the name slides 16px as it is chosen, so measure where it will come to rest
+  const x = pickEdge() + 16, end = photos.getBoundingClientRect().left - s.left;
   const y = p.top - s.top + p.height / 2;
   const width = Math.max(end - x, 0), from = leader.dataset.y ? +leader.dataset.y : y;
   leader.dataset.y = y;
@@ -43,6 +53,7 @@ function select(pick) {
   pick.classList.add('on');
   current = pick;
   text.textContent = pick.dataset.text;
+  replot(text);
   const photo = $('#photo-' + pick.dataset.photo);
   photo.style.zIndex = ++top;
   photo.classList.add('shown');

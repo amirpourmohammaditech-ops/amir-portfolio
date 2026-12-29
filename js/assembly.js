@@ -6,8 +6,15 @@ import {
 } from '../vendor/three.custom.min.js';
 import { MODELS } from './models.js';
 import { build, wireChooser } from './build.js';
+import { isLight } from './theme.js';
+import { replot } from './plot.js';
 
-const DRAFT = new Color('#0A1E26'), EDGE = new Color('#9CC3D0');
+// The line drawing's colours: unfilled part, line, grid, and the page behind
+const INK = {
+  dark: { draft: '#0A1E26', edge: '#9CC3D0', grid: '#2B5361', page: '#03080A' },
+  light: { draft: '#D3DDDC', edge: '#2C5563', grid: '#A9BABB', page: '#EDEFEB' },
+};
+const DRAFT = new Color(), EDGE = new Color(), PAGE = new Color();
 
 export function initAssembly({ section, still, sound }) {
   const view = section.querySelector('#view'), partsBox = section.querySelector('#parts');
@@ -19,6 +26,7 @@ export function initAssembly({ section, still, sound }) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, small.matches ? 1.5 : 2));
   renderer.shadowMap.enabled = !small.matches;
   view.append(renderer.domElement);
+  const built = {};
   const scene = new Scene(), camera = new PerspectiveCamera(26, 1, 50, 4000);
   scene.add(new HemisphereLight('#DCE9ED', '#0E2B36', 1.05));
   const key = new DirectionalLight('#FFFFFF', 2.7);
@@ -38,14 +46,23 @@ export function initAssembly({ section, still, sound }) {
   for (let i = -240; i <= 240; i += 20) lines.push(i, 0, -240, i, 0, 240, -240, 0, i, 240, 0, i);
   const grid = new LineSegments(
     new BufferGeometry().setAttribute('position', new Float32BufferAttribute(lines, 3)),
-    new LineBasicMaterial({ color: '#2B5361', transparent: true, opacity: 0.55 }));
+    new LineBasicMaterial({ transparent: true, opacity: 0.55 }));
   grid.position.x = 25;
   turntable.add(grid);
 
+  function ink() {
+    const c = isLight() ? INK.light : INK.dark;
+    DRAFT.set(c.draft); EDGE.set(c.edge); PAGE.set(c.page);
+    grid.material.color.set(c.grid);
+    for (const m of Object.values(built)) for (const p of m.list) p.edges.color.copy(EDGE);
+  }
+  addEventListener('themechange', () => { ink(); ask(); });
+
   /* ---- Build a model the first time it is chosen ---- */
   const svg = (tag) => document.createElementNS('http://www.w3.org/2000/svg', tag);
-  const built = {};
   let model = null, held = null, seen = false;
+
+  ink();
 
   function make(id) {
     const def = MODELS[id], parts = {}, slides = [];
@@ -158,7 +175,7 @@ export function initAssembly({ section, still, sound }) {
     turntable.add(model.body);
     partsBox.append(model.labels);
     wires.append(model.wires);
-    title.textContent = model.def.name;
+    if (title.textContent !== model.def.name) { title.textContent = model.def.name; replot(title.parentElement); }
     view.setAttribute('aria-label', `3D model of ${model.def.name}. Use the left and right arrow keys to turn it.`);
     seek(true);
     size();
@@ -190,7 +207,7 @@ export function initAssembly({ section, still, sound }) {
     for (const p of list) {
       p.group.position.set(...p.offset.map((n) => n * p.out));
       const real = rig.solid * draft.real * (1 - p.dim);
-      for (const { material, base } of p.paints.values()) material.color.lerpColors(DRAFT, base, real).multiplyScalar(0.35 + 0.65 * draft.drawn);
+      for (const { material, base } of p.paints.values()) material.color.lerpColors(DRAFT, base, real).lerp(PAGE, 0.65 * (1 - draft.drawn));
       p.edges.opacity = MathUtils.lerp(p.dim ? 0.3 : 0.85, def.edge ?? 0.16, real);
     }
     for (const { part, side, distance, group } of slides) group.position.z = side * distance * part.out;
