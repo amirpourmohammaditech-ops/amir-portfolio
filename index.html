@@ -1,415 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Amir Pourmohammadi · Amir Tech Lab · Engineering & Builds</title>
-  <meta name="description" content="Amir Pourmohammadi (Amir Tech Lab): a student engineer who builds Arduino robots, small electric vehicles, and 3D-printed hardware." />
-
-  <!-- Open Graph / sharing -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Amir Pourmohammadi · Amir Tech Lab" />
-  <meta property="og:description" content="A student engineer building Arduino robots, electric vehicles, and 3D-printed hardware, each shown from prototype to finished build." />
-  <meta property="og:image" content="https://amirtechlab.dev/images/hero-workshop.jpg" />
-  <meta property="og:url" content="https://amirtechlab.dev/" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <!-- Favicon (swap favicon.svg / add favicon.ico anytime) -->
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="favicon.ico" sizes="any" />
-
-  <!-- Fonts (load if online; the site falls back to system fonts offline) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<title>amirtechlab | Amir Pourmohammadi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Electronics, 3D-printed hardware and science experiments by Amir.">
+<meta name="theme-color" content="#07161C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="amirtechlab">
+<meta property="og:description" content="Electronics, 3D-printed hardware and science experiments by Amir.">
+<meta property="og:image" content="https://amirtechlab.dev/images/og-image.jpg">
+<meta property="og:url" content="https://amirtechlab.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/site.js" type="module"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#projects">Skip to projects</a>
 
-  <!-- ============================ HEADER ============================ -->
-  <header class="site-header" id="top">
-    <div class="container nav">
-      <a class="brand" href="index.html" aria-label="Amir Pourmohammadi — Amir Tech Lab, home">
-        <span class="brand__name">Amir Pourmohammadi</span>
-        <span class="brand__tag">Amir Tech Lab</span>
-      </a>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="amirtechlab home"><img src="images/amirtechlab-logo-horizontal-dark.svg" alt="amirtechlab" width="620" height="114"></a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#specs">Specs</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="sound" id="sound" type="button" role="switch" aria-checked="false">Sound<span class="switch" aria-hidden="true"></span></button>
+</header>
 
-      <nav aria-label="Primary">
-        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-          <span class="nav__toggle-bars" aria-hidden="true"></span>
-        </button>
-        <ul class="nav__links" id="navLinks">
-          <li><a class="nav__link" href="#top" data-nav>Home</a></li>
-          <li><a class="nav__link" href="#projects" data-nav>Projects</a></li>
-          <li><a class="nav__link" href="#about" data-nav>About</a></li>
-          <li><a class="nav__link" href="#skills" data-nav>Skills</a></li>
-          <li><a class="nav__link" href="#contact" data-nav>Contact</a></li>
-          <li><a class="btn btn--accent btn--small nav__cta" href="#contact">Get in touch</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<main id="top">
 
-  <main id="main">
-
-    <!-- ============================ HERO ============================ -->
-    <section class="hero grid-paper" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__intro reveal">
-          <p class="eyebrow">Student engineer &amp; builder</p>
-          <h1 id="hero-title">I build practical devices and prototypes, then <span class="accentword">rebuild them better</span>.</h1>
-          <p>I build electronics and 3D-printed hardware, and I run my own science experiments. I usually start with a rough version, test it to find what breaks, and use that to build the next one.</p>
-
-          <div class="hero__actions">
-            <a class="btn btn--accent" href="#projects">View my projects
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="#about">About me</a>
-          </div>
-
-          <p class="hero__specs" aria-label="What I work with">
-            <span>Electronics</span>
-            <span>Arduino &amp; code</span>
-            <span>3D printing</span>
-            <span>Biology</span>
-            <span>Product design</span>
-          </p>
-        </div>
-
-        <div class="hero__media reveal">
-          <!-- Decorative circuit-trace motif -->
-          <svg class="hero__circuit" viewBox="0 0 160 160" aria-hidden="true">
-            <path class="trace" d="M8 40 H60 V12 H120" />
-            <path class="trace" d="M8 96 H40 V140 H110 V108 H150" />
-            <line x1="120" y1="12" x2="150" y2="12" />
-            <circle cx="120" cy="12" r="4" />
-            <circle cx="40" cy="96" r="4" />
-            <circle cx="110" cy="140" r="4" />
-          </svg>
-
-          <figure class="hero__plate">
-            <img src="images/hero-workshop.jpg" width="1600" height="1200"
-                 alt="Orange 3D-printed two-wheel robot car with an Arduino Uno, breadboard, and bundled jumper wires, photographed on a black cutting mat." />
-            <figcaption class="hero__plate-tag">Electric Vehicle v2 · on the bench</figcaption>
-          </figure>
-        </div>
+<!-- ===== Project index =====
+     To add a project: copy one .pick line into a list, give it a new data-photo,
+     then add a matching .photo with the same id in .photos below. -->
+<section class="stage" id="projects">
+  <div class="index">
+    <h1>I build electronics and 3D-printed hardware, and I run my own science experiments.</h1>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Project type">
+        <button type="button" role="tab" id="tab-olympiad" aria-controls="list-olympiad" aria-selected="true">Science Olympiad</button>
+        <button type="button" role="tab" id="tab-personal" aria-controls="list-personal" aria-selected="false" tabindex="-1">Personal projects</button>
+        <button type="button" role="tab" id="tab-science" aria-controls="list-science" aria-selected="false" tabindex="-1">Science experiments</button>
       </div>
-    </section>
-
-    <!-- ============================ PROJECTS ============================ -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Selected builds</p>
-          <h2 id="projects-title">Projects</h2>
-          <p>Four builds so far, across two project lines: a maze-navigating robot and a small electric vehicle, each done in more than one version. More builds and experiments are on the way. Open any build to see the full process, from wiring and testing through to what I'd change next.</p>
+      <div class="lists">
+        <div class="list" role="tabpanel" id="list-olympiad" aria-labelledby="tab-olympiad">
+          <a class="pick on" href="projects/robot-tour-v2.html" data-photo="rt2" data-text="A maze-navigating Arduino robot with a 3D-printed front guide and an orientation sensor.">Robot Tour v2</a>
+          <a class="pick" href="projects/electric-vehicle-v2.html" data-photo="ev2" data-text="A compact two-wheel-drive vehicle on a custom printed chassis.">Electric Vehicle v2</a>
+          <a class="pick" href="projects/robot-tour-v1.html" data-photo="rt1" data-text="The first maze robot, driving timed moves on a round base designed in CAD.">Robot Tour v1</a>
+          <a class="pick" href="projects/electric-vehicle-v1.html" data-photo="ev1" data-text="Travels 8–10 meters in 10–20 seconds on no more than eight AA batteries.">Electric Vehicle v1</a>
         </div>
-
-        <div class="projects__grid">
-
-          <!-- ---- Robot Tour v2 ---- -->
-          <article class="card reveal">
-            <a class="card__media" href="projects/robot-tour-v2.html" aria-label="Open Robot Tour v2 project page">
-              <span class="card__badge">v2</span>
-              <span class="card__video-flag">
-                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 013.5 2h6A1.5 1.5 0 0111 3.5v9A1.5 1.5 0 019.5 14h-6A1.5 1.5 0 012 12.5v-9z" stroke="currentColor" stroke-width="1.3"/><path d="M11 6l3-1.8v7.6L11 10" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-                Demo
-              </span>
-              <img src="images/robot-tour-v2-card.jpg" loading="lazy" width="900" height="563"
-                   alt="Orange 3D-printed robot car with an extended front guide arm and an Elegoo Arduino Uno." />
-            </a>
-            <div class="card__body">
-              <h3 class="card__title">Robot Tour v2</h3>
-              <p class="card__problem">Improve on v1 by adding a front guide so the robot reaches and lines up with targets more reliably.</p>
-              <p class="card__desc">An Arduino-driven maze robot rebuilt with a wider 3D-printed front guide and reworked wiring. Demo clip included.</p>
-              <p class="card__specs">ARDUINO&nbsp;UNO · 2×DC&nbsp;GEAR&nbsp;MOTORS · FRONT&nbsp;GUIDE · 3D-PRINTED&nbsp;CHASSIS</p>
-              <div class="tags">
-                <span class="tag">Arduino</span><span class="tag">Robotics</span>
-                <span class="tag">Navigation</span><span class="tag">3D Printing</span>
-              </div>
-              <div class="card__foot">
-                <a class="btn btn--ghost btn--small" href="projects/robot-tour-v2.html">View project</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ---- Electric Vehicle v2 ---- -->
-          <article class="card reveal">
-            <a class="card__media" href="projects/electric-vehicle-v2.html" aria-label="Open Electric Vehicle v2 project page">
-              <span class="card__badge">v2</span>
-              <img src="images/electric-vehicle-v2-card.jpg" loading="lazy" width="900" height="563"
-                   alt="Compact orange 3D-printed electric vehicle with a genuine Arduino Uno, breadboard, and yellow-hub wheels." />
-            </a>
-            <div class="card__body">
-              <h3 class="card__title">Electric Vehicle v2</h3>
-              <p class="card__problem">Make a smaller, tidier electric vehicle than v1, with a self-contained 3D-printed body.</p>
-              <p class="card__desc">A compact two-wheel-drive vehicle on a custom printed chassis, wired around an Arduino Uno and a breadboard.</p>
-              <p class="card__specs">ARDUINO&nbsp;UNO · 2×DC&nbsp;GEAR&nbsp;MOTORS · BREADBOARD · 3D-PRINTED&nbsp;BODY</p>
-              <div class="tags">
-                <span class="tag">Arduino</span><span class="tag">Electronics</span>
-                <span class="tag">Motor Control</span><span class="tag">3D Printing</span>
-              </div>
-              <div class="card__foot">
-                <a class="btn btn--ghost btn--small" href="projects/electric-vehicle-v2.html">View project</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ---- Robot Tour v1 ---- -->
-          <article class="card reveal">
-            <a class="card__media" href="projects/robot-tour-v1.html" aria-label="Open Robot Tour v1 project page">
-              <span class="card__badge">v1</span>
-              <span class="card__video-flag">
-                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 013.5 2h6A1.5 1.5 0 0111 3.5v9A1.5 1.5 0 019.5 14h-6A1.5 1.5 0 012 12.5v-9z" stroke="currentColor" stroke-width="1.3"/><path d="M11 6l3-1.8v7.6L11 10" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-                Demo
-              </span>
-              <img src="images/robot-tour-v1-card.jpg" loading="lazy" width="900" height="563"
-                   alt="Black-chassis robot car with stacked round decks, a GY-521 motion sensor module, and a battery pack." />
-            </a>
-            <div class="card__body">
-              <h3 class="card__title">Robot Tour v1</h3>
-              <p class="card__problem">Build a first maze robot that can drive a planned route and turn accurately.</p>
-              <p class="card__desc">The first build, using a GY-521 motion sensor for heading and turns, on a round base I designed in CAD.</p>
-              <p class="card__specs">ARDUINO&nbsp;UNO · GY-521&nbsp;IMU · 2×DC&nbsp;GEAR&nbsp;MOTORS · CAD&nbsp;BASE&nbsp;PLATE</p>
-              <div class="tags">
-                <span class="tag">Arduino</span><span class="tag">Robotics</span>
-                <span class="tag">Sensors</span><span class="tag">Navigation</span>
-              </div>
-              <div class="card__foot">
-                <a class="btn btn--ghost btn--small" href="projects/robot-tour-v1.html">View project</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ---- Electric Vehicle v1 ---- -->
-          <article class="card reveal">
-            <a class="card__media" href="projects/electric-vehicle-v1.html" aria-label="Open Electric Vehicle v1 project page">
-              <span class="card__badge">v1</span>
-              <span class="card__video-flag">
-                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.5A1.5 1.5 0 013.5 2h6A1.5 1.5 0 0111 3.5v9A1.5 1.5 0 019.5 14h-6A1.5 1.5 0 012 12.5v-9z" stroke="currentColor" stroke-width="1.3"/><path d="M11 6l3-1.8v7.6L11 10" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
-                Demo
-              </span>
-              <img src="images/electric-vehicle-v1-demo-poster.jpg" loading="lazy" width="900" height="900"
-                   alt="Video still of the first electric vehicle build driving on a desk." />
-            </a>
-            <div class="card__body">
-              <h3 class="card__title">Electric Vehicle v1</h3>
-              <p class="card__problem">Get a first electric vehicle driving under its own power.</p>
-              <p class="card__desc">The first running prototype, shown in a short demo clip.</p>
-              <p class="card__specs">ARDUINO · DC&nbsp;GEAR&nbsp;MOTORS · DEMO&nbsp;VIDEO</p>
-              <div class="tags">
-                <span class="tag">Arduino</span><span class="tag">Electronics</span>
-                <span class="tag">Motor Control</span><span class="tag">Prototype</span>
-              </div>
-              <div class="card__foot">
-                <a class="btn btn--ghost btn--small" href="projects/electric-vehicle-v1.html">View project</a>
-              </div>
-            </div>
-          </article>
-
+        <div class="list" role="tabpanel" id="list-personal" aria-labelledby="tab-personal" hidden>
+          <button class="pick" type="button" data-photo="p1" data-text="[One sentence on what it does]">[Project one]</button>
+          <button class="pick" type="button" data-photo="p2" data-text="[One sentence on what it does]">[Project two]</button>
         </div>
-      </div>
-    </section>
-
-    <!-- ============================ ABOUT ============================ -->
-    <section class="section section--sunk" id="about" aria-labelledby="about-title">
-      <div class="container about__grid">
-        <div class="reveal">
-          <p class="eyebrow">About</p>
-          <h2 id="about-title">A maker who learns by building the next version</h2>
-          <p class="about__lead">I'm a student engineer and builder. I like problems I can hold in my hands, whether that's a device I'm wiring up or an experiment I'm running, and I learn fastest by getting a rough version working and then improving it.</p>
-          <p>A lot of what I do combines electronics, code, and 3D printing, but I'm just as interested in biology and hands-on science. I sketch an idea, build and test a rough version, and keep revising until it works the way I pictured. The v1 and v2 versions on this site show that process step by step.</p>
-
-          <ul class="about__interests" aria-label="What I'm into">
-            <li data-n="01">Engineering and how mechanical and electronic parts work together</li>
-            <li data-n="02">Computer science and writing the code that controls hardware</li>
-            <li data-n="03">Biology and science experiments</li>
-            <li data-n="04">Arduino and electronics</li>
-            <li data-n="05">3D printing and fabrication</li>
-            <li data-n="06">Product design and how a build feels to use</li>
-            <li data-n="07">Experimentation and iterative improvement</li>
-          </ul>
+        <div class="list" role="tabpanel" id="list-science" aria-labelledby="tab-science" hidden>
+          <button class="pick" type="button" data-photo="x1" data-text="[One sentence on what it tests]">[Experiment one]</button>
+          <button class="pick" type="button" data-photo="x2" data-text="[One sentence on what it tests]">[Experiment two]</button>
         </div>
-
-        <aside class="about__card reveal" aria-label="At a glance">
-          <h3>At a glance</h3>
-          <div class="about__stat"><span>Project lines</span><strong>2</strong></div>
-          <div class="about__stat"><span>Builds documented</span><strong>4</strong></div>
-          <div class="about__stat"><span>Versions iterated</span><strong>v1 → v2</strong></div>
-          <div class="about__stat"><span>Core toolkit</span><strong>Arduino · 3D print</strong></div>
-          <p class="mt-2" style="margin-bottom:0;font-size:.92rem;color:var(--c-olive)">Watch build videos on <a href="https://www.youtube.com/@amirduino" target="_blank" rel="noopener">YouTube&nbsp;@amirduino</a>.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ============================ SKILLS ============================ -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow">Toolkit</p>
-          <h2 id="skills-title">Skills</h2>
-          <p>The hands-on skills behind these builds, picked up mostly by doing.</p>
-        </div>
-
-        <div class="skills__grid">
-          <div class="skill-group reveal">
-            <h3><span class="skill-group__n">01</span> Hardware &amp; electronics</h3>
-            <ul>
-              <li>Breadboard prototyping &amp; wiring</li>
-              <li>DC gear motors &amp; motor drivers</li>
-              <li>Sensors (e.g. GY-521 motion sensor)</li>
-              <li>Push buttons, power &amp; battery wiring</li>
-              <li>Reading and following pin diagrams</li>
-            </ul>
-          </div>
-
-          <div class="skill-group reveal">
-            <h3><span class="skill-group__n">02</span> Software &amp; programming</h3>
-            <ul>
-              <li>Arduino (C/C++) sketches</li>
-              <li>Reading sensor data &amp; driving motors</li>
-              <li>Debugging with the serial monitor</li>
-              <li>Simple control logic &amp; timing</li>
-            </ul>
-          </div>
-
-          <div class="skill-group reveal">
-            <h3><span class="skill-group__n">03</span> CAD &amp; fabrication</h3>
-            <ul>
-              <li>3D modelling custom parts</li>
-              <li>3D printing chassis &amp; mounts</li>
-              <li>Designing for fit, tolerance &amp; assembly</li>
-              <li>Iterating printed parts between versions</li>
-            </ul>
-          </div>
-
-          <div class="skill-group reveal">
-            <h3><span class="skill-group__n">04</span> Science &amp; experimentation</h3>
-            <ul>
-              <li>Testing, measuring &amp; comparing results</li>
-              <li>Isolating problems methodically</li>
-              <li>Documenting builds and changes</li>
-              <li>Biology &amp; science experiments</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ CONTACT ============================ -->
-    <section class="section section--sunk" id="contact" aria-labelledby="contact-title">
-      <div class="container contact__grid">
-        <div class="reveal">
-          <p class="eyebrow">Contact</p>
-          <h2 id="contact-title">Get in touch</h2>
-          <p>Questions about a build or experiment, an idea to work on together, or just want to talk shop? Send a message and I'll get back to you.</p>
-
-          <ul class="contact__links">
-            <li>
-              <a href="mailto:amirpourmohammadi.tech@gmail.com">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                amirpourmohammadi.tech@gmail.com
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/amirpourmohammaditech-ops/amir-portfolio" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.36 9.36 0 015 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.59.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
-                github.com/amirpourmohammaditech-ops
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/@amirduino" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/></svg>
-                youtube.com/@amirduino
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="reveal">
-          <!--
-            Contact form powered by Formspree — works on GitHub Pages (no backend needed).
-            Connected to form endpoint mnjkyqyg (notifications go to amirpourmohammadi.tech@gmail.com).
-            script.js adds inline loading / success / error states; without JS the form still
-            submits and Formspree redirects to /thank-you.html (via the _next field).
-          -->
-          <form name="contact" method="POST"
-                action="https://formspree.io/f/mnjkyqyg"
-                class="form" id="contactForm" novalidate>
-            <!-- Where Formspree sends visitors after a no-JS submit -->
-            <input type="hidden" name="_next" value="https://amirtechlab.dev/thank-you.html" />
-            <!-- Subject line shown in the email Formspree sends you -->
-            <input type="hidden" name="_subject" value="New message from amirtechlab.dev" />
-
-            <!-- Honeypot: real people never see or fill this; Formspree drops any submission that does -->
-            <p class="hp" aria-hidden="true">
-              <label>Don't fill this out if you're human: <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
-            </p>
-
-            <div class="field">
-              <label for="name">Name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required />
-            </div>
-
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" autocomplete="email" required />
-            </div>
-
-            <div class="field">
-              <label for="subject">Subject or project topic</label>
-              <input type="text" id="subject" name="subject" required />
-            </div>
-
-            <div class="field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" required></textarea>
-            </div>
-
-            <button class="btn btn--accent" type="submit" id="submitBtn">Send message</button>
-            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============================ FOOTER ============================ -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer__top">
-        <a class="brand footer__brand" href="index.html">
-          <span class="brand__name">Amir Pourmohammadi</span>
-          <span class="brand__tag">Amir Tech Lab</span>
-        </a>
-        <ul class="footer__links">
-          <li>
-            <a href="https://github.com/amirpourmohammaditech-ops/amir-portfolio" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.36 9.36 0 015 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.59.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href="https://www.youtube.com/@amirduino" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/></svg>
-              YouTube
-            </a>
-          </li>
-        </ul>
-      </div>
-      <div class="footer__bottom">
-        <span>Built through iteration · v1 → v2 → next.</span>
-        <span>© <span id="year">2026</span> Amir Pourmohammadi · Amir Tech Lab</span>
-        <a class="to-top" href="#top">Back to top
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 6.5L8 3l4 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
       </div>
     </div>
-  </footer>
+    <p class="about-pick" id="pick-text">A maze-navigating Arduino robot with a 3D-printed front guide and an orientation sensor.</p>
+  </div>
+  <div class="photos">
+    <img class="photo" id="photo-rt2" src="images/robot-tour-v2-front.webp" alt="Front view of the orange robot showing its U-shaped printed guide." style="z-index:1;object-position:47% 50%">
+    <img class="photo" id="photo-ev2" src="images/electric-vehicle-v2-detail.webp" alt="The compact orange electric vehicle with its Arduino and wiring." style="object-position:48% 50%">
+    <img class="photo" id="photo-rt1" src="images/robot-tour-v1-final.webp" alt="The black stacked-deck robot with its motion sensor and battery pack." style="object-position:55% 50%">
+    <img class="photo" id="photo-ev1" src="images/electric-vehicle-v1-build.webp" alt="The first electric vehicle on concrete beside a tape measure.">
+    <div class="photo empty" id="photo-p1">[Photo of project one]</div>
+    <div class="photo empty" id="photo-p2">[Photo of project two]</div>
+    <div class="photo empty" id="photo-x1">[Photo of experiment one]</div>
+    <div class="photo empty" id="photo-x2">[Photo of experiment two]</div>
+  </div>
+  <div class="leader" id="leader" aria-hidden="true"><i></i><b></b></div>
+</section>
 
-  <script src="script.js"></script>
+<!-- ===== 3D assembly ===== -->
+<section class="assembly" id="assembly" aria-labelledby="assembly-title">
+  <div class="rig">
+    <div class="rig-head">
+      <h2 id="assembly-title">Inside <span id="assembly-name">Robot Tour v2</span></h2>
+      <div class="tabs" id="models" role="group" aria-label="Choose a model"></div>
+    </div>
+    <div class="view" id="view" tabindex="0" role="group" aria-label="3D model of Robot Tour v2. Use the left and right arrow keys to turn it."></div>
+    <img class="fallback" src="images/robot-tour-v2-top.webp" alt="Top view of Robot Tour v2: breadboard, motor driver, orientation sensor and Arduino on the orange chassis." loading="lazy">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="parts" id="parts"></div>
+    <p class="now" id="now" aria-hidden="true"></p>
+    <p class="note">Simplified models. Wiring not shown.</p>
+    <button class="apart" id="apart" type="button" aria-pressed="false">Take apart</button>
+    <p class="hint">Drag to turn</p>
+  </div>
+</section>
+
+<!-- ===== How each build works: js/how.js fills this in ===== -->
+<section class="how" id="how" aria-labelledby="how-title">
+  <div class="how-head">
+    <h2 id="how-title">How Robot Tour v2 holds a heading</h2>
+    <div class="tabs" id="how-builds" role="group" aria-label="Choose a build"></div>
+  </div>
+  <div class="how-body">
+    <div>
+      <p class="lead" id="how-lead"></p>
+      <svg class="dial" id="scene" viewBox="-210 -210 420 420" role="img" aria-label="The build seen from above"></svg>
+      <div id="controls"></div>
+    </div>
+    <div class="loop" id="loop">
+      <svg viewBox="0 0 640 460" aria-hidden="true">
+        <path class="trace" id="trace"/>
+        <circle class="pulse" id="pulse" r="9"/>
+        <g class="vias"><circle cx="70" cy="40" r="11"/><circle cx="600" cy="100" r="11"/><circle cx="540" cy="420" r="11"/><circle cx="40" cy="360" r="11"/></g>
+      </svg>
+      <ol><li></li><li></li><li></li><li></li></ol>
+      <p class="note">Simplified simulation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Specs ===== -->
+<section class="specs" id="specs" aria-labelledby="specs-title">
+  <h2 id="specs-title">Specs</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="specs-title">
+  <table>
+    <thead><tr><th scope="col">Part</th><th scope="col">Robot Tour v2</th><th scope="col">Electric Vehicle v2</th><th scope="col">Robot Tour v1</th><th scope="col">Electric Vehicle v1</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Board</th><td>Arduino Uno (Elegoo)</td><td>Arduino Uno</td><td>Arduino Uno</td><td>Arduino Uno</td></tr>
+      <tr><th scope="row">Motors</th><td>2 TT gear motors with encoders</td><td>2 TT gear motors with encoders</td><td>2 TT gear motors, no encoders</td><td>TT gear motors</td></tr>
+      <tr><th scope="row">Motor driver</th><td class="id">TB6612FNG</td><td class="id">TB6612FNG</td><td class="id">TB6612FNG</td><td class="id">TB6612FNG</td></tr>
+      <tr><th scope="row">Heading sensor</th><td class="id">BNO055</td><td>None</td><td class="id">GY-521</td><td>[Add]</td></tr>
+      <tr><th scope="row">Power</th><td>8 AA batteries</td><td>8 AA batteries</td><td>Battery pack in its own enclosure</td><td>8 AA batteries</td></tr>
+      <tr><th scope="row">Structure</th><td>Printed chassis with front guide arm</td><td>Printed box chassis</td><td>Round base plate and bracket</td><td>Rectangular frame with motor bracket</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div id="about">
+    <h2>About</h2>
+    <p>I'm Amir, a student engineer and builder. I learn fastest by getting a rough version working and then improving it.</p>
+  </div>
+  <div id="contact">
+    <h2>Contact</h2>
+    <form name="contact" method="POST" action="https://formspree.io/f/mnjkyqyg" id="contactForm" novalidate>
+      <!-- Where Formspree sends visitors if JavaScript is off -->
+      <input type="hidden" name="_next" value="https://amirtechlab.dev/thank-you.html">
+      <input type="hidden" name="_subject" value="New message from amirtechlab.dev">
+      <!-- Honeypot: people never see this; Formspree drops anything that fills it in -->
+      <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+      <p><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></p>
+      <p><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></p>
+      <p class="wide"><label for="subject">Subject</label><input type="text" id="subject" name="subject" required></p>
+      <p class="wide"><label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea></p>
+      <button class="run" type="submit" id="submitBtn">Send message</button>
+      <p class="status" id="formStatus" role="status"></p>
+    </form>
+    <p class="links"><a href="mailto:amirpourmohammadi.tech@gmail.com">amirpourmohammadi.tech@gmail.com</a>
+    <a href="https://www.youtube.com/@amirduino">YouTube, @amirduino</a>
+    <a href="https://github.com/amirpourmohammaditech-ops">GitHub</a></p>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Amir Pourmohammadi · Amir Tech Lab
+# amirtechlab
 User-agent: *
 Allow: /
 Disallow: /thank-you.html

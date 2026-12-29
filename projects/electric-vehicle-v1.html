@@ -1,214 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Electric Vehicle v1 · Amir Tech Lab</title>
-  <meta name="description" content="Electric Vehicle v1: the first running Arduino electric vehicle prototype, documented with a short demo video." />
-
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="Electric Vehicle v1 · Amir Tech Lab" />
-  <meta property="og:description" content="Electric Vehicle v1: the first running Arduino electric vehicle prototype, documented with a short demo video." />
-  <meta property="og:image" content="../images/electric-vehicle-v1-demo-poster.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="../favicon.ico" sizes="any" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css" />
+<meta charset="utf-8">
+<title>Electric Vehicle v1 | amirtechlab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Electric Vehicle v1: the first running Arduino electric vehicle prototype, documented with a short demo video.">
+<meta name="theme-color" content="#07161C">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Electric Vehicle v1 | amirtechlab">
+<meta property="og:description" content="Electric Vehicle v1: the first running Arduino electric vehicle prototype, documented with a short demo video.">
+<meta property="og:image" content="https://amirtechlab.dev/images/electric-vehicle-v1-demo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/page.css">
+<script src="../js/page.js" type="module"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <div class="container nav">
-      <a class="brand" href="../index.html" aria-label="Amir Pourmohammadi — Amir Tech Lab, home">
-        <span class="brand__name">Amir Pourmohammadi</span>
-        <span class="brand__tag">Amir Tech Lab</span>
-      </a>
-      <nav aria-label="Primary">
-        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
-          <span class="nav__toggle-bars" aria-hidden="true"></span>
-        </button>
-        <ul class="nav__links" id="navLinks">
-          <li><a class="nav__link" href="../index.html">Home</a></li>
-          <li><a class="nav__link" href="../index.html#projects">Projects</a></li>
-          <li><a class="nav__link" href="../index.html#about">About</a></li>
-          <li><a class="nav__link" href="../index.html#skills">Skills</a></li>
-          <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
-          <li><a class="btn btn--accent btn--small nav__cta" href="../index.html#contact">Get in touch</a></li>
-        </ul>
-      </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="logo" href="../index.html" aria-label="amirtechlab home"><img src="../images/amirtechlab-logo-horizontal-dark.svg" alt="amirtechlab" width="620" height="114"></a>
+  <nav aria-label="Main">
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#specs">Specs</a>
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#contact">Contact</a>
+  </nav>
+  <button class="sound" id="sound" type="button" role="switch" aria-checked="false">Sound<span class="switch" aria-hidden="true"></span></button>
+</header>
+<main id="main">
+  <div class="opening">
+    <h1>Electric Vehicle v1</h1>
+    <div>
+    <p>The first running electric vehicle prototype, captured in a short demo clip.</p>
+    <a class="more" href="../index.html#inside-ev1">Take it apart in 3D</a>
     </div>
-  </header>
-
-  <main id="main">
-    <!-- ===== Project hero ===== -->
-    <section class="proj-hero grid-paper">
-      <div class="container">
-        <a class="back-link" href="../index.html#projects">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H4M7.5 4l-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          All projects
-        </a>
-        <div class="proj-hero__meta">
-          <span class="card__badge" style="position:static">v1</span>
-          <div class="tags" style="margin:0"><span class="tag">Arduino</span><span class="tag">Electronics</span><span class="tag">Motor Control</span><span class="tag">Prototype</span></div>
-        </div>
-        <h1>Electric Vehicle v1</h1>
-        <p class="proj-hero__summary">The first running electric vehicle prototype, captured in a short demo clip.</p>
-      </div>
-    </section>
-
-    <div class="container proj-layout">
-      <!-- ===== In-page contents ===== -->
-      <nav class="proj-toc" aria-label="On this page">
-        <h2>On this page</h2>
-        <ol>
-          <li><a href="#problem">The problem</a></li>
-          <li><a href="#why">Why I built it</a></li>
-          <li><a href="#tools">Tools &amp; materials</a></li>
-          <li><a href="#prototype">Prototype photos</a></li>
-          <li><a href="#testing">Testing</a></li>
-          <li><a href="#challenges">Challenges</a></li>
-          <li><a href="#changed">What I changed</a></li>
-          <li><a href="#result">Final result</a></li>
-          <li><a href="#next">What I'd improve</a></li>
-          <li><a href="#video">Demo video</a></li>
-        </ol>
-      </nav>
-
-      <!-- ===== Content ===== -->
-      <div class="proj-content">
-
-        <figure class="hero__plate" style="margin:0 0 2.5rem">
-          <img src="../images/electric-vehicle-v1-demo-poster.jpg" alt="Video still of the first electric vehicle prototype driving on a desk." />
-          <figcaption class="hero__plate-tag">Electric Vehicle v1 · demo still</figcaption>
-        </figure>
-
-        <section class="proj-block" id="problem" aria-labelledby="problem-h">
-          <h2 id="problem-h"><span class="n">01</span> The problem</h2>
-          <p>For Science Olympiad, I was challenged to design and build a battery-powered vehicle capable of traveling a fixed distance of 8–10 meters within a target time of 10–20 seconds. The vehicle was limited to a maximum of eight AA batteries, requiring careful consideration of power, gearing, speed control, and consistency to achieve accurate performance.</p>
-        </section>
-
-        <section class="proj-block" id="why" aria-labelledby="why-h">
-          <h2 id="why-h"><span class="n">02</span> Why I built it</h2>
-          <p>I built this project as a fun challenge to test my engineering skills and see what I could create under a set of constraints. It gave me the chance to combine CAD, electronics, and programming while representing my school at the Science Olympiad regional competition.</p>
-        </section>
-
-        <section class="proj-block" id="tools" aria-labelledby="tools-h">
-          <h2 id="tools-h"><span class="n">03</span> Tools, materials &amp; software</h2>
-          <table class="spec-table">
-            <tbody>
-              <tr><th>Microcontroller</th><td>Arduino Uno</td></tr>
-              <tr><th>Drive</th><td>TT gear motors</td></tr>
-              <tr><th>Structure</th><td>Basic rectangular frame with a bracket to hold the motor</td></tr>
-              <tr><th>Motor driver</th><td>TB6612FNG dual motor driver</td></tr>
-              <tr><th>Power</th><td>8 AA batteries</td></tr>
-              <tr><th>Software</th><td>Arduino IDE with C++</td></tr>
-            </tbody>
-          </table>
-        </section>
-
-        <section class="proj-block" id="prototype" aria-labelledby="prototype-h">
-          <h2 id="prototype-h"><span class="n">04</span> Prototype photos</h2>
-          <p>The first electric vehicle build. Tap the photo to view it larger.</p>
-          <div class="gallery">
-            <figure>
-              <button class="shot" type="button" data-lightbox data-full="../images/electric-vehicle-v1-build.jpg" data-caption="Electric Vehicle v1 · build">
-                <img src="../images/electric-vehicle-v1-build.jpg" loading="lazy" alt="The first electric vehicle prototype build." />
-              </button>
-              <figcaption>Electric Vehicle v1 · build</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section class="proj-block" id="testing" aria-labelledby="testing-h">
-          <h2 id="testing-h"><span class="n">05</span> Testing process</h2>
-          <p>Testing was a major part of the project. I spent several hours checking the wiring, running test drives, and measuring performance outdoors. Using a measuring tape and stopwatch, I compared the actual distance and travel time to my target values, then adjusted the code after each run to improve accuracy and consistency.</p>
-        </section>
-
-        <section class="proj-block" id="challenges" aria-labelledby="challenges-h">
-          <h2 id="challenges-h"><span class="n">06</span> Challenges &amp; failures</h2>
-          <div class="note note--failure">
-            <span class="note__label">What didn't work</span>
-            <p style="margin:0">The hardest part was getting the distance right. I set the run time in the code, so the timing was always accurate, but the distance the car covered in that time kept changing. The cheap motors were not always consistent, and as the batteries drained the speed dropped, so the same run time could travel a different distance.</p>
-          </div>
-        </section>
-
-        <section class="proj-block" id="changed" aria-labelledby="changed-h">
-          <h2 id="changed-h"><span class="n">07</span> What I changed after testing</h2>
-          <div class="note note--revision">
-            <span class="note__label">Revision</span>
-            <p style="margin:0">After each round of testing, I adjusted the code and fine-tuned the vehicle based on the results. These small changes helped improve consistency and made it easier to hit the target distance and timing more reliably.</p>
-          </div>
-        </section>
-
-        <section class="proj-block" id="result" aria-labelledby="result-h">
-          <h2 id="result-h"><span class="n">08</span> Final result</h2>
-          <p>The final vehicle performed well and was able to complete the challenge successfully. Although there are still areas that could be improved, the project achieved its main objectives and taught me a lot about testing, troubleshooting, and refining a design through multiple iterations.</p>
-        </section>
-
-        <section class="proj-block" id="next" aria-labelledby="next-h">
-          <h2 id="next-h"><span class="n">09</span> What I'd improve next</h2>
-          <p>This project led directly into a second version of the vehicle. Based on what I learned during testing, I upgraded the design to use higher-quality motors and hall effect encoders for more accurate distance tracking. These changes were aimed at improving consistency, reliability, and overall performance.</p>
-        </section>
-
-        <section class="proj-block" id="video" aria-labelledby="video-h">
-          <h2 id="video-h"><span class="n">10</span> Demo video</h2>
-          <div class="video-block video-block--square">
-            <video controls preload="metadata" poster="../images/electric-vehicle-v1-demo-poster.jpg"
-                   playsinline>
-              <source src="../videos/electric-vehicle-v1-demo.mp4" type="video/mp4" />
-              Your browser can't play embedded video.
-              <a href="../videos/electric-vehicle-v1-demo.mp4">Download the demo clip</a> instead.
-            </video>
-            <div class="video-block__cap">
-              <p>Short on-the-bench demo. Audio is muted by design.</p>
-              <a class="btn btn--ghost btn--small" href="https://www.youtube.com/@amirduino" target="_blank" rel="noopener">
-                Watch full build on YouTube
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3h4M3 3v4M3 3l6 6M13 13H9M13 13V9M13 13L7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <p style="margin-top:2.5rem">
-          <a class="btn btn--ghost" href="../index.html#projects">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H4M7.5 4l-4 4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Back to all projects
-          </a>
-        </p>
-      </div>
+  </div>
+  <img class="lead-photo" style="object-position:50% 22%" src="../images/electric-vehicle-v1-demo-poster.jpg" alt="Video still of the first electric vehicle prototype driving on a desk.">
+  <section class="block" id="problem">
+    <h2>The problem</h2>
+    <div class="text">
+      <p>For Science Olympiad, I was challenged to design and build a battery-powered vehicle capable of traveling a fixed distance of 8–10 meters within a target time of 10–20 seconds. The vehicle was limited to a maximum of eight AA batteries, requiring careful consideration of power, gearing, speed control, and consistency to achieve accurate performance.</p>
     </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer__top">
-        <a class="brand footer__brand" href="../index.html">
-          <span class="brand__name">Amir Pourmohammadi</span>
-          <span class="brand__tag">Amir Tech Lab</span>
-        </a>
-        <ul class="footer__links">
-          <li><a href="https://github.com/amirpourmohammaditech-ops/amir-portfolio" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.36-3.37-1.36-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.36 9.36 0 015 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.59.69.49A10.02 10.02 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
-            GitHub</a></li>
-          <li><a href="https://www.youtube.com/@amirduino" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/></svg>
-            YouTube</a></li>
-        </ul>
-      </div>
-      <div class="footer__bottom">
-        <span>Built through iteration · v1 → v2 → next.</span>
-        <span>© <span id="year">2026</span> Amir Pourmohammadi · Amir Tech Lab</span>
-        <a class="to-top" href="#top">Back to top
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 6.5L8 3l4 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
+  </section>
+  <section class="block" id="why">
+    <h2>Why I built it</h2>
+    <div class="text">
+      <p>I built this project as a fun challenge to test my engineering skills and see what I could create under a set of constraints. It gave me the chance to combine CAD, electronics, and programming while representing my school at the Science Olympiad regional competition.</p>
     </div>
-  </footer>
-  <script src="../script.js"></script>
+  </section>
+  <section class="block" id="video">
+    <h2>Demo</h2>
+    <div class="clip square">
+      <video controls preload="metadata" playsinline poster="../images/electric-vehicle-v1-demo-poster.jpg"><source src="../videos/electric-vehicle-v1-demo.mp4" type="video/mp4"><a href="../videos/electric-vehicle-v1-demo.mp4">Download the demo clip</a></video>
+      <p>Short on-the-bench demo. Audio is muted by design. <a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
+    </div>
+  </section>
+  <section class="block" id="prototype">
+    <h2 class="sr">Photos</h2>
+    <div class="shots n1">
+      <figure class="tall"><a href="../images/electric-vehicle-v1-build.jpg" data-zoom><img src="../images/electric-vehicle-v1-build.jpg" loading="lazy" alt="The first electric vehicle prototype build."></a><figcaption>Electric Vehicle v1 · build</figcaption></figure>
+    </div>
+  </section>
+  <section class="block" id="testing">
+    <h2>Testing</h2>
+    <div class="text">
+      <p>Testing was a major part of the project. I spent several hours checking the wiring, running test drives, and measuring performance outdoors. Using a measuring tape and stopwatch, I compared the actual distance and travel time to my target values, then adjusted the code after each run to improve accuracy and consistency.</p>
+    </div>
+  </section>
+  <section class="block" id="challenges">
+    <h2>What didn't work</h2>
+    <div class="text">
+      <p>The hardest part was getting the distance right. I set the run time in the code, so the timing was always accurate, but the distance the car covered in that time kept changing. The cheap motors were not always consistent, and as the batteries drained the speed dropped, so the same run time could travel a different distance.</p>
+    </div>
+  </section>
+  <section class="block" id="changed">
+    <h2>What I changed</h2>
+    <div class="text">
+      <p>After each round of testing, I adjusted the code and fine-tuned the vehicle based on the results. These small changes helped improve consistency and made it easier to hit the target distance and timing more reliably.</p>
+    </div>
+  </section>
+  <section class="block" id="result">
+    <h2>Result</h2>
+    <div class="text">
+      <p>The final vehicle performed well and was able to complete the challenge successfully. Although there are still areas that could be improved, the project achieved its main objectives and taught me a lot about testing, troubleshooting, and refining a design through multiple iterations.</p>
+    </div>
+  </section>
+  <section class="block" id="next">
+    <h2>What I'd improve next</h2>
+    <div class="text">
+      <p>This project led directly into a second version of the vehicle. Based on what I learned during testing, I upgraded the design to use higher-quality motors and hall effect encoders for more accurate distance tracking. These changes were aimed at improving consistency, reliability, and overall performance.</p>
+    </div>
+  </section>
+  <section class="block" id="tools">
+    <h2>Tools, materials and software</h2>
+    <div class="text">
+      <table class="kit"><tbody>
+        <tr><th scope="row">Microcontroller</th><td>Arduino Uno</td></tr>
+        <tr><th scope="row">Drive</th><td>TT gear motors</td></tr>
+        <tr><th scope="row">Structure</th><td>Basic rectangular frame with a bracket to hold the motor</td></tr>
+        <tr><th scope="row">Motor driver</th><td>TB6612FNG dual motor driver</td></tr>
+        <tr><th scope="row">Power</th><td>8 AA batteries</td></tr>
+        <tr><th scope="row">Software</th><td>Arduino IDE with C++</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+</main>
+<a class="next" href="robot-tour-v2.html"><span>Next build</span>Robot Tour v2</a>
 </body>
 </html>
