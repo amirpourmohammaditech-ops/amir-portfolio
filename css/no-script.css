@@ -3,4 +3,4 @@
 .rig{position:relative;top:0;height:auto;padding:88px var(--pad) var(--section)}
 .fallback{display:block;width:100%;max-height:80vh;object-fit:cover}
 .solo{display:none}
-.view,.hint,.apart,.how,.cue i,.gauge,.sound,.theme,.leader{display:none!important}
+.view,.hint,.apart,.how,.sound,.theme,.leader{display:none!important}

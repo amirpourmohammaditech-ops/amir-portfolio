@@ -151,14 +151,3 @@ const wanted = location.hash.match(/^#inside-(\w+)$/)?.[1];
 if (wanted) { build.set(wanted); addEventListener('load', () => $('#assembly').scrollIntoView()); }
 
 load3D($('#assembly'), { still, sound });
-
-/* ---------- Scroll cue ---------- */
-const cue = $('#cue');
-if (!still.matches) {
-  cue.classList.add('waiting');
-  addEventListener('scroll', () => cue.classList.remove('waiting'), { once: true, passive: true });
-}
-ScrollTrigger.create({
-  trigger: cue, start: 'top bottom-=72', end: 'bottom 40%',
-  onUpdate: (t) => cue.style.setProperty('--at', t.progress),
-});

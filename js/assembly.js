@@ -153,12 +153,7 @@ export function initAssembly({ section, still, sound }) {
 
   /* ---- Position in the sequence. A part unlatching or seating makes one soft click. ---- */
   const drive = { at: 0 }, draft = { real: 1, drawn: still ? 1 : 0 };
-  const gauge = section.querySelector('#gauge');
   function seek(quiet) {
-    if (gauge) {
-      gauge.style.setProperty('--at', drive.at);
-      gauge.firstElementChild.textContent = drive.at > 0.97 ? 'All apart' : 'Keep scrolling';
-    }
     const before = model.list.map((p) => p.out > 0.04);
     model.take.progress(drive.at);
     if (!quiet) for (const [i, p] of model.list.entries()) {

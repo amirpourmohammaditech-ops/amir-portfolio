@@ -16,7 +16,6 @@
   --section:clamp(72px,12vh,120px);
   --pad:clamp(20px,4.5vw,64px);
   --bar:72px;
-  --cue:72px; /* how much of the next section shows on the first screen */
   --travel:cubic-bezier(.2,0,0,1); /* quick start, firm stop, no overshoot */
 }
 /* Light mode. Orange text is darkened so it stays readable on the light ground. */
@@ -59,7 +58,7 @@ h2{font-size:clamp(1.75rem,3vw,2.75rem);line-height:1.08;letter-spacing:-.03em;f
 [aria-checked=true] .switch::after{transform:translateX(16px);background:var(--orange)}
 
 /* ---- Project index ---- */
-.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 42%;height:calc(100svh - var(--bar) - var(--cue));min-height:600px;max-height:1200px}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 42%;height:calc(100svh - var(--bar));min-height:640px;max-height:1200px}
 .index{display:flex;flex-direction:column;justify-content:center;gap:32px;padding:32px 24px 32px var(--pad)}
 h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--quiet)}
 .tabs{display:flex;flex-wrap:wrap;gap:0 32px;margin-bottom:16px}
@@ -75,8 +74,8 @@ h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--qu
 /* The logo mark. Its file has built-in margins, pulled back here so the drawing lines up with the text. */
 .mark{--h:clamp(104px,18vh,208px);height:var(--h);margin:calc(var(--h)*-.1) 0 calc(var(--h)*-.1) calc(var(--h)*-.1)}
 .mark img{display:block;height:100%;width:auto}
-@media (max-height:919px){.mark{display:none}}
-@media (max-height:811px) and (min-width:901px){.stage{min-height:496px}.lists{font-size:min(5vw,8vh)}.index{gap:16px;padding-block:24px}.tabs{margin-bottom:8px}}
+@media (max-height:849px){.mark{display:none}}
+@media (max-height:739px) and (min-width:901px){.stage{min-height:560px}.index{gap:16px;padding-block:24px}.tabs{margin-bottom:8px}}
 .photos{position:relative;isolation:isolate;overflow:hidden;background:var(--panel)}
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .empty{display:grid;place-items:center;padding:24px;text-align:center;background:var(--panel);color:var(--quiet);font:400 14px/1.5 var(--font-mono)}
@@ -105,22 +104,8 @@ h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--qu
 .wait{clip-path:inset(-10% 100% -20% 0)}
 .replot{animation:plot .42s var(--travel)}
 
-/* ---- Scroll cue ---- */
-.cue{position:relative;display:block;height:calc(var(--cue) + var(--section));padding:22px var(--pad) 0;font-size:20px;font-weight:500;line-height:28px;text-decoration:none}
-.cue span{margin-left:28px}
-.cue i{position:absolute;left:calc(var(--pad) + 8px);top:30px;bottom:-4px;width:2px;background:var(--rule)}
-.cue i::before{content:"";position:absolute;inset:0;background:var(--orange);transform:scaleY(var(--at,0));transform-origin:top}
-.cue b{position:absolute;left:-8px;top:calc(var(--at,0)*100% - 9px);width:18px;height:18px;border:5px solid var(--orange);border-radius:50%;background:var(--ground)}
-/* until the first scroll, the ring drops and returns, as if pulled */
-.cue.waiting b{animation:tug 2.4s var(--travel) infinite}
-@keyframes tug{0%,55%{transform:none}75%{transform:translateY(26px)}100%{transform:none}}
-
 /* ---- 3D assembly ---- */
-.gauge{position:absolute;left:50%;bottom:24px;width:260px;margin-left:-130px;font-size:16px;font-weight:500;text-align:center;pointer-events:none}
-.gauge i{position:relative;display:block;height:18px;margin-top:16px;background:repeating-linear-gradient(90deg,var(--quiet) 0 1px,transparent 1px calc((100% - 1px)/20)) bottom/100% 7px no-repeat,linear-gradient(var(--quiet),var(--quiet)) top/100% 1px no-repeat}
-.gauge b{position:absolute;left:calc(var(--at,0)*100% - 7px);top:-16px;width:14px;height:32px;background:var(--orange)}
-.still .gauge,.solo .gauge{display:none}
-.assembly{height:380vh}
+.assembly{height:380vh;margin-top:var(--section)}
 .rig{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:520px;overflow:hidden}
 .rig-head{position:absolute;left:var(--pad);right:var(--pad);top:16px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;pointer-events:none}
 .rig-head button{pointer-events:auto}
@@ -150,14 +135,14 @@ h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--qu
 .still .rig{position:relative;top:0}
 .still .apart,.solo .apart{display:block}
 /* On a project page: one build, taken apart with a button instead of by scrolling */
-.assembly.solo{height:auto}
+.assembly.solo{height:auto;margin-top:0}
 .solo .rig{position:relative;top:0;height:min(calc(100svh - var(--bar)),1000px)}
 .solo .rig-head{top:32px}
 /* No 3D: photo in place of the model */
 .flat{height:auto}
 .flat .rig{position:relative;top:0;height:auto;padding:100px var(--pad) 0}
 .flat .fallback{display:block;width:100%;max-height:80vh;object-fit:cover}
-.flat :is(#models,.gauge,.view,.wires,.parts,.now,.hint,.apart){display:none}
+.flat :is(#models,.view,.wires,.parts,.now,.hint,.apart){display:none}
 
 /* ---- How it works ---- */
 .how{padding:var(--section) var(--pad)}
@@ -249,11 +234,9 @@ footer h2{font-size:24px;line-height:1.3;letter-spacing:-.01em;margin-bottom:16p
   .assembly{height:320vh}
   .part{display:none}
   .wires{display:none}
-  .gauge{left:var(--pad);right:var(--pad);bottom:24px;width:auto;margin:0}
-  .now{display:block;position:absolute;left:var(--pad);bottom:96px;font:400 15px/1.5 var(--font-mono);color:var(--text)}
+  .now{display:block;position:absolute;left:var(--pad);bottom:24px;font:400 15px/1.5 var(--font-mono);color:var(--text)}
   .still .now{display:none}
   .solo .now{bottom:88px}
-  .stage{height:auto}
   .how-body{grid-template-columns:minmax(0,1fr);gap:48px}
   .lead{min-height:0}
   .how-head .tabs{font-size:15px}
