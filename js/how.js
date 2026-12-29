@@ -9,27 +9,27 @@ const OPEN = 'M70 40 H540 L600 100 V360 L540 420';
 const INFO = {
   rt2: {
     title: 'How Robot Tour v2 holds a heading',
-    lead: 'Turn the robot off course and let go. The control loop brings it back.',
+    lead: 'Turn the robot off course and let go. The sensor brings it back.',
     nodes: [['BNO055', 'reads the heading'], ['Arduino Uno', 'compares it with the target'], ['TB6612FNG', 'drives each motor'], ['Two motors', 'turn the robot']],
     controls: [['turn', 'Turn the robot', -60, 60, 0]],
   },
   ev2: {
     title: 'How Electric Vehicle v2 covers a distance',
-    lead: 'Encoders count both wheels. When one pulls ahead, the code evens them out, then stops the car at the set distance.',
+    lead: 'Encoders count both wheels. The code evens them out, then stops the car at the set distance.',
     nodes: [['Encoders', 'count each wheel'], ['Arduino Uno', 'compares the counts and the time'], ['TB6612FNG', 'drives each motor'], ['Two motors', 'turn the wheels']],
     controls: [['mismatch', 'Motor mismatch', -30, 30, 20]],
     run: true,
   },
   rt1: {
     title: 'How Robot Tour v1 makes a turn',
-    lead: 'It turns for a set time, then stops. A weaker battery means a smaller turn, so the time has to be tuned by testing.',
+    lead: 'It turns for a set time, then stops. A weaker battery means a smaller turn.',
     nodes: [['Arduino Uno', 'starts a timer'], ['TB6612FNG', 'drives each motor'], ['Two motors', 'run until time is up'], ['', 'No sensor in the loop']],
     controls: [['charge', 'Battery', 60, 100, 78], ['time', 'Run time', 60, 130, 100]],
     run: true, open: true,
   },
   ev1: {
     title: 'How Electric Vehicle v1 covers a distance',
-    lead: 'It drives for a set time, then stops. As the battery drains, the same time covers less ground, so the time has to be tuned by testing.',
+    lead: 'It drives for a set time, then stops. A weaker battery covers less ground.',
     nodes: [['Arduino Uno', 'starts a timer'], ['TB6612FNG', 'drives each motor'], ['Two motors', 'run until time is up'], ['', 'No encoders to count distance']],
     controls: [['charge', 'Battery', 60, 100, 78], ['time', 'Run time', 60, 130, 100]],
     run: true, open: true,
@@ -68,7 +68,7 @@ export function initHow({ still, sound }) {
   const section = $('how'), scene = $('scene'), panel = $('controls');
   const trace = $('trace'), pulse = $('pulse'), loop = $('loop'), vias = [...loop.querySelectorAll('.vias circle')], steps = [...loop.querySelectorAll('li')];
   const input = {}, output = {};
-  let info, length, stops, run = null, quiet = true, go = null, halt = () => {}, lit = -1;
+  let info, length, stops, run = null, quiet = true, go = null, lit = -1, heard = 0;
   wireChooser($('how-builds'), sound);
 
   /* ---- The circuit ---- */
@@ -77,7 +77,8 @@ export function initHow({ still, sound }) {
     lit = i;
     vias.forEach((v, n) => v.classList.toggle('hot', n === i));
     steps.forEach((s, n) => s.classList.toggle('hot', n === i));
-    if (i >= 0 && !quiet) sound.node(i);
+    // one note for each component on the first trip only
+    if (i >= 0 && !quiet && heard < stops.length) { heard++; sound.node(i); }
   }
   function signal(at) {
     const p = trace.getPointAtLength(at * length);
@@ -91,8 +92,7 @@ export function initHow({ still, sound }) {
   function stop() {
     run?.kill();
     run = null;
-    halt();
-    halt = () => {};
+    heard = 0;
     pulse.style.visibility = 'hidden';
     light(-1);
     $('progress')?.style.setProperty('transform', 'scaleX(0)');
@@ -136,7 +136,7 @@ export function initHow({ still, sound }) {
         s.drive = 0;
         draw();
         const n = Math.trunc(s.angle / 5);
-        if (n !== detent) { detent = n; sound.tick(); }
+        if (n !== detent) { detent = n; sound.tick((s.angle + 60) / 120); }
       });
       input.turn.addEventListener('change', correct);
       return { draw, go() { gsap.to(s, { angle: 34, duration: 0.3, ease: 'power2.inOut', onUpdate: draw, onComplete() { run = gsap.delayedCall(0.35, correct); } }); } };
@@ -161,7 +161,6 @@ export function initHow({ still, sound }) {
         const seconds = 1.7 * input.time.value / 100;
         run = gsap.timeline({ onComplete: end });
         run.fromTo(s, { at: 0 }, { at: 1, duration: 0.45, ease: 'none', onUpdate: () => signal(s.at) });
-        run.add(() => { if (!quiet) halt = sound.motor(seconds, input.charge.value / 100); });
         run.fromTo(s, { done: 0 }, { done: reach(), duration: seconds, ease: 'none', onUpdate: draw });
         run.fromTo('#progress', { scaleX: 0 }, { scaleX: 1, duration: seconds, ease: 'none' }, '<');
       } };
@@ -177,7 +176,7 @@ export function initHow({ still, sound }) {
 
     // Closed loop on wheel counts
     ev2() {
-      const s = { l: 0, r: 0, x: 0, trim: 0, sum: 0, lap: 0, clicks: 0 };
+      const s = { l: 0, r: 0, x: 0, trim: 0, sum: 0, lap: 0 };
       scene.innerHTML = track('ev2', true);
       const draw = () => {
         const yaw = (s.l - s.r) * 420;
@@ -194,20 +193,18 @@ export function initHow({ still, sound }) {
         s.x += Math.sin(gap * 420 * Math.PI / 180) * 234 * v * dt;
         return s.l + s.r >= 2;
       };
-      const reset = () => Object.assign(s, { l: 0, r: 0, x: 0, trim: 0, sum: 0, lap: 0, clicks: 0 });
+      const reset = () => Object.assign(s, { l: 0, r: 0, x: 0, trim: 0, sum: 0, lap: 0 });
       const end = () => { stop(); say('On target'); if (!quiet) sound.settle(); };
       return { draw, go() {
         stop();
         reset();
         say('');
         if (still.matches) { while (!step(1 / 60)); draw(); return end(); }
-        if (!quiet) halt = sound.motor(4, 1);
         const tick = (time, ms) => {
           const dt = Math.min(ms, 40) / 1000;
           s.lap = (s.lap + dt / 0.9) % 1;
           signal(s.lap);
           const finished = step(dt);
-          if (!quiet && Math.floor(s.l * 16) !== s.clicks) { s.clicks = Math.floor(s.l * 16); sound.count(); }
           draw();
           if (finished) end();
         };
@@ -253,7 +250,7 @@ export function initHow({ still, sound }) {
       if (key !== 'turn') {
         let notch = 0;
         const text = () => { output[key].textContent = key === 'mismatch' ? (+input[key].value === 0 ? 'Matched' : input[key].value > 0 ? 'Left faster' : 'Right faster') : `${input[key].value}%`; };
-        input[key].addEventListener('input', () => { text(); const n = Math.trunc(input[key].value / 5); if (n !== notch) { notch = n; sound.tick(); } });
+        input[key].addEventListener('input', () => { text(); const n = Math.trunc(input[key].value / 5); if (n !== notch) { notch = n; sound.tick((input[key].value - min) / (max - min)); } });
         // letting go of a slider runs it with the new setting
         input[key].addEventListener('change', () => { quiet = false; go(); });
         text();
@@ -264,7 +261,7 @@ export function initHow({ still, sound }) {
       row.className = 'run-row';
       row.innerHTML = '<button class="run" type="button">Run<i id="progress"></i></button><output id="result"></output>';
       panel.append(row);
-      row.firstChild.addEventListener('click', () => { quiet = false; sound.press(); go(); });
+      row.firstChild.addEventListener('click', () => { quiet = false; go(); });
     }
     const sim = SIMS[id]();
     go = sim.go;

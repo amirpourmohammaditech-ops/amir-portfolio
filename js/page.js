@@ -16,8 +16,8 @@ if (photos.length) {
     img.alt = a.firstElementChild.alt;
     caption.textContent = a.nextElementSibling.textContent;
     box.showModal();
-    sound.shutter();
+    sound.choose([...photos].indexOf(a));
   }));
-  close.addEventListener('click', () => { sound.click(); box.close(); });
+  close.addEventListener('click', () => { box.close(); });
   box.addEventListener('click', (e) => { if (e.target === box || e.target === img) box.close(); });
 }

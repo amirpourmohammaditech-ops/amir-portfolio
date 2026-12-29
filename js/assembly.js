@@ -137,7 +137,7 @@ export function initAssembly({ section, still, sound }) {
     if (!quiet) for (const [i, p] of model.list.entries()) {
       if (before[i] === p.out > 0.04 || !(p.offset[1] || model.slides.some((s) => s.part === p))) continue;
       const nth = model.list.filter((q) => q.out > 0.04).length;
-      before[i] ? sound.seat(nth) : sound.unlatch(nth);
+      sound.part(nth);
     }
     ask();
   }
@@ -266,7 +266,7 @@ export function initAssembly({ section, still, sound }) {
       button.textContent = open ? 'Put together' : 'Take apart';
       drive.at = open ? 1 : 0.2;
       seek(true);
-      sound.click();
+      sound.pick(open);
     });
   } else {
     gsap.to(drive, {
@@ -278,7 +278,8 @@ export function initAssembly({ section, still, sound }) {
   /* ---- Turning by hand: 15 degree detents ---- */
   const DETENT = Math.PI / 12;
   let drag = null, notch = 0;
-  const feel = () => { const n = Math.round(hand.turn / DETENT); if (n !== notch) { notch = n; sound.tick(); } };
+  const turned = () => (Math.sin(hand.turn / 2) + 1) / 2; // rises one way, falls the other
+  const feel = () => { const n = Math.round(hand.turn / DETENT); if (n !== notch) { notch = n; sound.tick(turned()); } };
   const seat = (to) => gsap.to(hand, { turn: to, duration: still ? 0 : 0.16, ease: 'power3.out', onUpdate: ask, onComplete: ask, overwrite: 'auto' });
   view.addEventListener('pointerdown', (e) => {
     if (e.button) return;
@@ -300,7 +301,7 @@ export function initAssembly({ section, still, sound }) {
     if (!step) return;
     e.preventDefault();
     notch = Math.round(hand.turn / DETENT) + step;
-    sound.tick();
+    sound.tick((Math.sin(notch * DETENT / 2) + 1) / 2);
     seat(notch * DETENT);
   });
   ScrollTrigger.refresh();

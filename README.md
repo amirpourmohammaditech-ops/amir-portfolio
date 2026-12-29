@@ -36,6 +36,7 @@ Then open <http://localhost:8000>.
 - **Words in the diagrams:** the `INFO` list at the top of `js/how.js`.
 - **Colors:** the variables at the top of `css/site.css`.
 - **Photos:** replace the file in `images/` and keep its name.
+- **The hidden tabs:** Personal projects and Science experiments are hidden in `index.html`. Delete the word `hidden` from a tab's button to show it.
 - **A new project:** copy `projects/project-template.html`, then add the project to a list in `index.html`. The steps are in a comment in each file.
 - **A link to one build in 3D:** `index.html#inside-rt2`, or `ev2`, `rt1`, `ev1`.
 

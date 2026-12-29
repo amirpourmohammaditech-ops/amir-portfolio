@@ -45,7 +45,6 @@ function select(pick) {
   const photo = $('#photo-' + pick.dataset.photo);
   photo.style.zIndex = ++top;
   if (!still.matches) animate(photo, { clipPath: [up ? 'inset(0 0 100% 0)' : 'inset(100% 0 0 0)', 'inset(0 0 0% 0)'] }, { duration: 0.34, ease: TRAVEL });
-  sound.shutter();
   placeLeader(true);
 }
 
@@ -58,12 +57,12 @@ $$('.pick').forEach((pick) => {
   pick.addEventListener('click', (e) => {
     if (firstTap) e.preventDefault();
     firstTap = false;
-    sound.press();
+    sound.choose([...pick.parentElement.children].indexOf(pick));
     select(pick);
   });
 });
 
-const tabs = $$('[role=tab]');
+const tabs = $$('[role=tab]:not([hidden])');
 function openTab(tab) {
   if (tab.getAttribute('aria-selected') === 'true') return;
   tabs.forEach((t) => {
@@ -72,7 +71,7 @@ function openTab(tab) {
     t.tabIndex = on ? 0 : -1;
     $('#' + t.getAttribute('aria-controls')).hidden = !on;
   });
-  sound.relay();
+  sound.choose(tabs.indexOf(tab));
   select($('.pick', $('#' + tab.getAttribute('aria-controls'))));
 }
 tabs.forEach((tab, i) => {

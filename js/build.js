@@ -13,12 +13,12 @@ export const build = {
 
 // Fills a .chooser with one button per build and keeps it in step with the shared choice
 export function wireChooser(box, sound) {
-  for (const [id, name] of BUILDS) {
+  for (const [i, [id, name]] of BUILDS.entries()) {
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.build = id;
     b.textContent = name;
-    b.addEventListener('click', () => { if (id !== build.id) sound.load(); build.set(id); });
+    b.addEventListener('click', () => { if (id !== build.id) sound.choose(i); build.set(id); });
     box.append(b);
   }
   const show = (id) => { for (const b of box.children) b.setAttribute('aria-pressed', String(b.dataset.build === id)); };

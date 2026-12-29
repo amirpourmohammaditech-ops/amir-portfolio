@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>amirtechlab | Amir Pourmohammadi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Electronics, 3D-printed hardware and science experiments by Amir.">
+<meta name="description" content="Electronics and 3D-printed hardware by Amir.">
 <meta name="theme-color" content="#07161C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="amirtechlab">
-<meta property="og:description" content="Electronics, 3D-printed hardware and science experiments by Amir.">
+<meta property="og:description" content="Electronics and 3D-printed hardware by Amir.">
 <meta property="og:image" content="https://amirtechlab.dev/images/og-image.jpg">
 <meta property="og:url" content="https://amirtechlab.dev/">
 <meta name="twitter:card" content="summary_large_image">
@@ -42,19 +42,21 @@
      then add a matching .photo with the same id in .photos below. -->
 <section class="stage" id="projects">
   <div class="index">
-    <h1>I build electronics and 3D-printed hardware, and I run my own science experiments.</h1>
+    <h1>I build electronics and 3D-printed hardware.</h1>
     <div>
+      <!-- Personal projects and Science experiments are ready but hidden.
+           To show one, delete the word "hidden" from its button below. -->
       <div class="tabs" role="tablist" aria-label="Project type">
         <button type="button" role="tab" id="tab-olympiad" aria-controls="list-olympiad" aria-selected="true">Science Olympiad</button>
-        <button type="button" role="tab" id="tab-personal" aria-controls="list-personal" aria-selected="false" tabindex="-1">Personal projects</button>
-        <button type="button" role="tab" id="tab-science" aria-controls="list-science" aria-selected="false" tabindex="-1">Science experiments</button>
+        <button type="button" role="tab" id="tab-personal" aria-controls="list-personal" aria-selected="false" tabindex="-1" hidden>Personal projects</button>
+        <button type="button" role="tab" id="tab-science" aria-controls="list-science" aria-selected="false" tabindex="-1" hidden>Science experiments</button>
       </div>
       <div class="lists">
         <div class="list" role="tabpanel" id="list-olympiad" aria-labelledby="tab-olympiad">
-          <a class="pick on" href="projects/robot-tour-v2.html" data-photo="rt2" data-text="A maze-navigating Arduino robot with a 3D-printed front guide and an orientation sensor.">Robot Tour v2</a>
-          <a class="pick" href="projects/electric-vehicle-v2.html" data-photo="ev2" data-text="A compact two-wheel-drive vehicle on a custom printed chassis.">Electric Vehicle v2</a>
-          <a class="pick" href="projects/robot-tour-v1.html" data-photo="rt1" data-text="The first maze robot, driving timed moves on a round base designed in CAD.">Robot Tour v1</a>
-          <a class="pick" href="projects/electric-vehicle-v1.html" data-photo="ev1" data-text="Travels 8–10 meters in 10–20 seconds on no more than eight AA batteries.">Electric Vehicle v1</a>
+          <a class="pick on" href="projects/robot-tour-v2.html" data-photo="rt2" data-text="An Arduino maze robot with a 3D-printed front guide and an orientation sensor.">Robot Tour v2</a>
+          <a class="pick" href="projects/electric-vehicle-v2.html" data-photo="ev2" data-text="A compact two-wheel-drive vehicle with a 3D-printed body.">Electric Vehicle v2</a>
+          <a class="pick" href="projects/robot-tour-v1.html" data-photo="rt1" data-text="The first maze robot, driving and turning on timing.">Robot Tour v1</a>
+          <a class="pick" href="projects/electric-vehicle-v1.html" data-photo="ev1" data-text="Built to cover 8–10 meters in 10–20 seconds on eight AA batteries or fewer.">Electric Vehicle v1</a>
         </div>
         <div class="list" role="tabpanel" id="list-personal" aria-labelledby="tab-personal" hidden>
           <button class="pick" type="button" data-photo="p1" data-text="[One sentence on what it does]">[Project one]</button>
@@ -66,7 +68,7 @@
         </div>
       </div>
     </div>
-    <p class="about-pick" id="pick-text">A maze-navigating Arduino robot with a 3D-printed front guide and an orientation sensor.</p>
+    <p class="about-pick" id="pick-text">An Arduino maze robot with a 3D-printed front guide and an orientation sensor.</p>
   </div>
   <div class="photos">
     <img class="photo" id="photo-rt2" src="images/robot-tour-v2-front.webp" alt="Front view of the orange robot showing its U-shaped printed guide." style="z-index:1;object-position:47% 50%">
@@ -133,7 +135,7 @@
       <tr><th scope="row">Board</th><td>Arduino Uno (Elegoo)</td><td>Arduino Uno</td><td>Arduino Uno</td><td>Arduino Uno</td></tr>
       <tr><th scope="row">Motors</th><td>2 TT gear motors with encoders</td><td>2 TT gear motors with encoders</td><td>2 TT gear motors, no encoders</td><td>TT gear motors</td></tr>
       <tr><th scope="row">Motor driver</th><td class="id">TB6612FNG</td><td class="id">TB6612FNG</td><td class="id">TB6612FNG</td><td class="id">TB6612FNG</td></tr>
-      <tr><th scope="row">Heading sensor</th><td class="id">BNO055</td><td>None</td><td class="id">GY-521</td><td>[Add]</td></tr>
+      <tr><th scope="row">Heading sensor</th><td class="id">BNO055</td><td>None</td><td><span class="id">GY-521</span>, not used for turns</td><td>None</td></tr>
       <tr><th scope="row">Power</th><td>8 AA batteries</td><td>8 AA batteries</td><td>Battery pack in its own enclosure</td><td>8 AA batteries</td></tr>
       <tr><th scope="row">Structure</th><td>Printed chassis with front guide arm</td><td>Printed box chassis</td><td>Round base plate and bracket</td><td>Rectangular frame with motor bracket</td></tr>
     </tbody>
@@ -145,7 +147,7 @@
 <footer>
   <div id="about">
     <h2>About</h2>
-    <p>I'm Amir, a student engineer and builder. I learn fastest by getting a rough version working and then improving it.</p>
+    <p>I'm Amir, a student engineer. I build a rough version, test it, then build a better one.</p>
   </div>
   <div id="contact">
     <h2>Contact</h2>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Robot Tour v1 | amirtechlab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Robot Tour v1: the first Arduino maze robot on a stacked chassis, using a GY-521 (MPU-6050) motion sensor for heading and turn control.">
+<meta name="description" content="Robot Tour v1: a first Arduino maze robot on a round stacked chassis, driving and turning on timing.">
 <meta name="theme-color" content="#07161C">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Robot Tour v1 | amirtechlab">
-<meta property="og:description" content="Robot Tour v1: the first Arduino maze robot on a stacked chassis, using a GY-521 (MPU-6050) motion sensor for heading and turn control.">
+<meta property="og:description" content="Robot Tour v1: a first Arduino maze robot on a round stacked chassis, driving and turning on timing.">
 <meta property="og:image" content="https://amirtechlab.dev/images/robot-tour-v1-final.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -35,7 +35,7 @@
   <div class="opening">
     <h1>Robot Tour v1</h1>
     <div>
-    <p>The first maze-navigating robot, using a GY-521 motion sensor for heading and turns.</p>
+    <p>My first maze robot, driving and turning on timing.</p>
     <a class="more" href="../index.html#inside-rt1">Take it apart in 3D</a>
     </div>
   </div>
@@ -43,26 +43,26 @@
   <section class="block" id="problem">
     <h2>The problem</h2>
     <div class="text">
-      <p>I wanted a robot that could drive a set route and turn accurately enough to stay on track and reach a target. This was my first maze-style robot, so the main goal was getting reliable driving and turning working at all.</p>
+      <p>Build a robot that can drive a set route, turn accurately and stop on a target.</p>
     </div>
   </section>
   <section class="block" id="why">
     <h2>Why I built it</h2>
     <div class="text">
-      <p>Robot Tour is a Science Olympiad event where the robot follows a course and stops on a target. I built v1 to get a first working version going, and to learn how to use a gyro sensor to control how the robot moved and turned.</p>
+      <p>Robot Tour is a Science Olympiad event. I wanted a first working version, and to learn how to use a gyro sensor.</p>
     </div>
   </section>
   <section class="block" id="video">
     <h2>Demo</h2>
     <div class="clip">
       <video controls preload="metadata" playsinline poster="../images/robot-tour-v1-demo-poster.jpg"><source src="../videos/robot-tour-v1-demo.mp4" type="video/mp4"><a href="../videos/robot-tour-v1-demo.mp4">Download the demo clip</a></video>
-      <p>Short demo of Robot Tour v1 in action. <a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
+      <p>Robot Tour v1 driving. <a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
     </div>
   </section>
   <section class="block" id="cad">
     <h2>CAD</h2>
     <div class="text">
-      <p>I designed the main parts of this robot in CAD before building it: a round base plate that the electronics and motors mount onto, and a smaller bracket. Here are the CAD models for both.</p>
+      <p>I designed the round base plate and a smaller mounting bracket in CAD.</p>
     </div>
     <div class="shots n2">
       <figure class="cad"><a href="../images/robot-tour-v1-base-cad.jpg" data-zoom><img src="../images/robot-tour-v1-base-cad.jpg" loading="lazy" alt="CAD model of a round base plate with mounting holes and a rectangular channel along one straight edge."></a><figcaption>Main base plate · CAD</figcaption></figure>
@@ -72,31 +72,31 @@
   <section class="block" id="testing">
     <h2>Testing</h2>
     <div class="text">
-      <p>I tested v1 by running it along a route and watching how well it drove straight and made its turns. I used a stopwatch and measured the distance it covered, then adjusted the timing in the code and tried again to get it closer.</p>
+      <p>I ran it along a route with a stopwatch, measured the distance, then adjusted the timing in the code.</p>
     </div>
   </section>
   <section class="block" id="challenges">
     <h2>What didn't work</h2>
     <div class="text">
-      <p>I couldn't get the turns right on this build. The GY-521 gyro was hard to use, and I couldn't get it to turn the robot by a reliable amount. Distance was a problem too. With no encoders on the motors, I had to rely on timing to guess how far the robot had gone, and that was never very consistent.</p>
+      <p>I couldn't get reliable turns from the GY-521 gyro, so v1 turned on timing alone. With no encoders, distance was timed too. Neither was consistent.</p>
     </div>
   </section>
   <section class="block" id="changed">
     <h2>What I changed</h2>
     <div class="text">
-      <p>I did not change much on v1 itself. It was my first version, so most of what I learned turned into a plan for the next build rather than fixes to this one. The main takeaway was that a basic gyro and timing were not enough for accurate movement.</p>
+      <p>Very little on v1 itself. What I learned went into the plan for v2.</p>
     </div>
   </section>
   <section class="block" id="result">
     <h2>Result</h2>
     <div class="text">
-      <p>v1 worked as a first version. It could drive and turn using the gyro, but it was not accurate or consistent enough to reliably hit a target. It did its job as a starting point and showed me exactly what to fix next.</p>
+      <p>It could drive and turn, but not accurately enough to hit the target reliably. It showed me exactly what to fix.</p>
     </div>
   </section>
   <section class="block" id="next">
     <h2>What I'd improve next</h2>
     <div class="text">
-      <p>For the next version I wanted better turning and better distance control. That became v2, where I moved to a stronger orientation sensor, added motors with built-in encoders, and designed a printed chassis with a front guide arm.</p>
+      <p>A better orientation sensor, motors with encoders, and a printed chassis with a front guide. That became v2.</p>
     </div>
   </section>
   <section class="block" id="tools">
