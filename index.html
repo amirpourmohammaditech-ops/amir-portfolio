@@ -92,6 +92,9 @@
   <svg class="ghost" id="ghost" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2 L3 22 L8.5 17 L12 25 L15.5 23.5 L12 15.8 L19.5 15.8 Z"/></svg>
 </section>
 
+<!-- ===== Scroll cue: the line runs down into the 3D section as the page is scrolled ===== -->
+<a class="cue" id="cue" href="#assembly"><span>Scroll to take them apart</span><i aria-hidden="true"><b></b></i></a>
+
 <!-- ===== 3D assembly ===== -->
 <section class="assembly" id="assembly" aria-labelledby="assembly-title">
   <div class="rig">
@@ -106,6 +109,7 @@
     <div class="parts" id="parts"></div>
     <p class="now" id="now" aria-hidden="true"></p>
     <button class="apart" id="apart" type="button" aria-pressed="false">Take apart</button>
+    <div class="gauge" id="gauge" aria-hidden="true"><span>Keep scrolling</span><i><b></b></i></div>
     <p class="hint">Drag to turn</p>
   </div>
 </section>

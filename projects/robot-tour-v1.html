@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/page.css">
 <script src="../js/intro.js"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
 <script src="../js/page.js" type="module"></script>
+<noscript><link rel="stylesheet" href="../css/no-script.css"></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,77 +38,79 @@
   <button class="sound" id="sound" type="button" role="switch" aria-checked="false">Sound<span class="switch" aria-hidden="true"></span></button>
   <button class="theme" id="theme" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </header>
-<main id="main">
-  <div class="opening">
-    <h1>Robot Tour v1</h1>
-    <div>
-    <p>My first maze robot, driving and turning on timing.</p>
-    <a class="more" href="../index.html#inside-rt1">Take it apart in 3D</a>
+<main id="main" class="project">
+  <section class="cover">
+    <div class="say">
+      <h1>Robot Tour v1</h1>
+      <p class="sum">My first maze robot, driving and turning on timing.</p>
+      <dl>
+        <div><dt>Steers with</dt><dd>Timing</dd></div>
+        <div><dt>Moves with</dt><dd>2 TT motors, no encoders</dd></div>
+        <div><dt>Runs on</dt><dd>A battery pack</dd></div>
+      </dl>
+      <p class="jump">
+        <a href="#problem">Watch it run</a>
+        <a href="#assembly">Take it apart in 3D</a>
+      </p>
     </div>
-  </div>
-  <img class="lead-photo" src="../images/robot-tour-v1-final.jpg" alt="Black-chassis robot car with stacked round decks, a small blue GY-521 motion sensor module, yellow-hub wheels, and a battery pack." width="1600" height="1200">
-  <section class="block" id="problem">
-    <h2>The problem</h2>
-    <div class="text">
+    <div class="show"><img src="../images/robot-tour-v1-final.jpg" alt="Black robot with two round decks, a small blue motion sensor, yellow-hub wheels and a battery pack." width="1600" height="1200" style="object-position:58% 50%"></div>
+  </section>
+
+  <section class="step" id="problem">
+    <div class="say">
+      <h2>The problem</h2>
       <p>Build a robot that can drive a set route, turn accurately and stop on a target.</p>
-    </div>
-  </section>
-  <section class="block" id="why">
-    <h2>Why I built it</h2>
-    <div class="text">
       <p>Robot Tour is a Science Olympiad event. I wanted a first working version, and to learn how to use a gyro sensor.</p>
+      <p><a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
     </div>
+    <div class="show"><video controls muted loop playsinline preload="metadata" poster="../images/robot-tour-v1-demo-poster.jpg" aria-label="Robot Tour v1 driving and turning on a wooden floor"><source src="../videos/robot-tour-v1-demo.mp4" type="video/mp4"></video></div>
   </section>
-  <section class="block" id="video">
-    <h2>Demo</h2>
-    <div class="clip">
-      <video controls preload="metadata" playsinline poster="../images/robot-tour-v1-demo-poster.jpg"><source src="../videos/robot-tour-v1-demo.mp4" type="video/mp4"><a href="../videos/robot-tour-v1-demo.mp4">Download the demo clip</a></video>
-      <p>Robot Tour v1 driving. <a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
-    </div>
-  </section>
-  <section class="block" id="cad">
-    <h2>CAD</h2>
-    <div class="text">
+  <section class="step" id="design">
+    <div class="say">
+      <h2>Design</h2>
       <p>I designed the round base plate and a smaller mounting bracket in CAD.</p>
     </div>
-    <div class="shots n2">
-      <figure class="cad"><a href="../images/robot-tour-v1-base-cad.jpg" data-zoom><img src="../images/robot-tour-v1-base-cad.jpg" loading="lazy" alt="CAD model of a round base plate with mounting holes and a rectangular channel along one straight edge." width="821" height="665"></a><figcaption>Main base plate · CAD</figcaption></figure>
-      <figure class="cad"><a href="../images/robot-tour-v1-bracket-cad.jpg" data-zoom><img src="../images/robot-tour-v1-bracket-cad.jpg" loading="lazy" alt="CAD model of a small box-shaped bracket with internal triangular supports and a central hole." width="890" height="686"></a><figcaption>Mounting bracket · CAD</figcaption></figure>
-    </div>
+    <div class="show"><div class="two"><a href="../images/robot-tour-v1-base-cad.jpg" data-zoom class="cad"><img src="../images/robot-tour-v1-base-cad.jpg" alt="CAD model of a round base plate with mounting holes and a tray along one edge." width="821" height="665" loading="lazy"></a><a href="../images/robot-tour-v1-bracket-cad.jpg" data-zoom class="cad"><img src="../images/robot-tour-v1-bracket-cad.jpg" alt="CAD model of a small box-shaped mounting bracket." width="890" height="686" loading="lazy"></a></div></div>
   </section>
-  <section class="block" id="testing">
-    <h2>Testing</h2>
-    <div class="text">
+  <section class="step" id="challenges">
+    <div class="say">
+      <h2>What didn't work</h2>
+      <p>I couldn't get reliable turns from the GY-521 gyro, so v1 turned on timing alone. With no encoders, distance was timed too. Neither was consistent.</p>
       <p>I ran it along a route with a stopwatch, measured the distance, then adjusted the timing in the code.</p>
     </div>
+    <div class="show"><a href="../images/robot-tour-v1-final.jpg" data-zoom><img src="../images/robot-tour-v1-final.jpg" alt="Close view of the GY-521 motion sensor on the top deck." width="1600" height="1200" loading="lazy" style="object-position:33% 34%;transform:scale(2);transform-origin:33% 34%;"></a></div>
   </section>
-  <section class="block" id="challenges">
-    <h2>What didn't work</h2>
-    <div class="text">
-      <p>I couldn't get reliable turns from the GY-521 gyro, so v1 turned on timing alone. With no encoders, distance was timed too. Neither was consistent.</p>
+
+  <!-- The 3D model. data-model is the build's id in js/models.js -->
+  <section class="assembly solo" id="assembly" data-model="rt1" aria-labelledby="assembly-title">
+    <div class="rig">
+      <a class="skip" href="#parts">Skip the 3D view and read the parts list</a>
+      <div class="rig-head"><h2 id="assembly-title">Inside <span id="assembly-name">Robot Tour v1</span></h2></div>
+      <div class="view" id="view" tabindex="0" role="group" aria-label="3D model of Robot Tour v1. Use the left and right arrow keys to turn it."></div>
+      <img class="fallback" src="../images/robot-tour-v1-final.jpg" alt="" width="1600" height="1200" loading="lazy">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="parts" id="parts-labels"></div>
+      <p class="now" id="now" aria-hidden="true"></p>
+      <button class="apart" id="apart" type="button" aria-pressed="false">Take apart</button>
+      <p class="hint">Drag to turn</p>
     </div>
   </section>
-  <section class="block" id="changed">
-    <h2>What I changed</h2>
-    <div class="text">
+
+  <section class="ending">
+    <div id="result">
+      <h2>Result</h2>
+      <p>It could drive and turn, but not accurately enough to hit the target reliably. It showed me exactly what to fix.</p>
       <p>Very little on v1 itself. What I learned went into the plan for v2.</p>
     </div>
-  </section>
-  <section class="block" id="result">
-    <h2>Result</h2>
-    <div class="text">
-      <p>It could drive and turn, but not accurately enough to hit the target reliably. It showed me exactly what to fix.</p>
-    </div>
-  </section>
-  <section class="block" id="next">
-    <h2>What I'd improve next</h2>
-    <div class="text">
+    <div id="next">
+      <h2>What I'd improve next</h2>
       <p>A better orientation sensor, motors with encoders, and a printed chassis with a front guide. That became v2.</p>
     </div>
   </section>
-  <section class="block" id="tools">
-    <h2>Tools, materials and software</h2>
-    <div class="text">
+
+  <section class="facts">
+    <div id="parts" tabindex="-1">
+      <h2>Parts</h2>
       <table class="kit"><tbody>
         <tr><th scope="row">Microcontroller</th><td>Arduino Uno</td></tr>
         <tr><th scope="row">Motion sensor</th><td>GY-521 (MPU-6050 accelerometer/gyroscope)</td></tr>
@@ -116,16 +121,14 @@
         <tr><th scope="row">Software</th><td>Arduino IDE (C++)</td></tr>
       </tbody></table>
     </div>
-  </section>
-  <section class="block" id="safety">
-    <h2>Safety and limits</h2>
-    <div class="text">
+    <div id="safety">
+      <h2>Safety and limits</h2>
       <p>This is a prototype, not a product or a build guide. Disconnect the batteries before changing any wiring, check polarity before reconnecting, and keep fingers, hair and cables clear of the wheels.</p>
       <p>It moves on timing alone, so distances and turns vary. It has no obstacle detection. Run it on the floor with clear space.</p>
     </div>
   </section>
 </main>
-<nav aria-label="Next build"><a class="next" href="electric-vehicle-v1.html"><span>Next build</span>Electric Vehicle v1</a></nav>
+<nav aria-label="Next build"><a class="next" href="electric-vehicle-v1.html"><span class="words"><span>Next build</span>Electric Vehicle v1</span><img src="../images/electric-vehicle-v1-build.jpg" alt="" width="1206" height="1577" loading="lazy" style="object-position:50% 28%"></a></nav>
 <nav class="legal" aria-label="Legal">
   <p>© 2026 Amir Pourmohammadi</p>
   <p><a class="top-link" href="#top">Back to top</a></p>

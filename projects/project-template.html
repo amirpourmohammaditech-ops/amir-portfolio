@@ -21,7 +21,10 @@
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/page.css">
 <script src="../js/intro.js"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
 <script src="../js/page.js" type="module"></script>
+<noscript><link rel="stylesheet" href="../css/no-script.css"></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,81 +46,82 @@
   3. Put its photos in images/ and its clip in videos/.
   4. In index.html, add it to a list and add its photo (see the note above "Project index").
 -->
-<main id="main">
-  <div class="opening">
-    <h1>[PROJECT TITLE]</h1>
-    <div>
-    <p>[One-sentence summary of the project.]</p>
+<main id="main" class="project">
+  <section class="cover">
+    <div class="say">
+      <h1>[PROJECT TITLE]</h1>
+      <p class="sum">[One-sentence summary of the project.]</p>
+      <dl>
+        <div><dt>[Label]</dt><dd>[Short fact]</dd></div>
+        <div><dt>[Label]</dt><dd>[Short fact]</dd></div>
+        <div><dt>[Label]</dt><dd>[Short fact]</dd></div>
+      </dl>
+      <p class="jump">
+        <a href="#testing">Watch it run</a>
+        <a href="#assembly">Take it apart in 3D</a>
+      </p>
     </div>
-  </div>
-  <img class="lead-photo" src="../images/[your-project]-final.jpg" alt="[Describe the main project photo.]">
-  <section class="block" id="problem">
-    <h2>The problem</h2>
-    <div class="text">
-      <p><!-- TODO -->[What problem did this build set out to solve?]</p>
+    <div class="show"><img src="../images/[your-project].jpg" alt="[Describe the photo.]" width="1600" height="1200" style="object-position:50% 50%"></div>
+  </section>
+
+  <section class="step" id="problem">
+    <div class="say">
+      <h2>The problem</h2>
+      <p>[What problem did it need to solve, and why did you build it?]</p>
+    </div>
+    <div class="show"><a href="../images/[your-project]-2.jpg" data-zoom><img src="../images/[your-project]-2.jpg" alt="[Describe the photo.]" width="1600" height="1200" loading="lazy"></a></div>
+  </section>
+  <section class="step" id="testing">
+    <div class="say">
+      <h2>Testing</h2>
+      <p>[How did you test it?]</p>
+    </div>
+    <div class="show"><video controls muted loop playsinline preload="metadata" poster="../images/[your-project]-demo-poster.jpg" aria-label="[Describe the clip]"><source src="../videos/[your-project]-demo.mp4" type="video/mp4"></video></div>
+  </section>
+  <section class="step" id="challenges">
+    <div class="say">
+      <h2>What didn't work</h2>
+      <p>[What went wrong?]</p>
+    </div>
+    <div class="show"><a href="../images/[your-project]-3.jpg" data-zoom><img src="../images/[your-project]-3.jpg" alt="[Describe the photo.]" width="1600" height="1200" loading="lazy"></a></div>
+  </section>
+  <section class="step" id="changed">
+    <div class="say">
+      <h2>What I changed</h2>
+      <p>[What did you change, and why?]</p>
+    </div>
+    <div class="show"><a href="../images/[your-project]-cad.jpg" data-zoom class="cad"><img src="../images/[your-project]-cad.jpg" alt="[Describe the CAD image.]" width="1600" height="1200" loading="lazy"></a></div>
+  </section>
+
+  <!-- The 3D model. data-model is the build's id in js/models.js -->
+  <section class="assembly solo" id="assembly" data-model="[model id from js/models.js]" aria-labelledby="assembly-title">
+    <div class="rig">
+      <a class="skip" href="#parts">Skip the 3D view and read the parts list</a>
+      <div class="rig-head"><h2 id="assembly-title">Inside <span id="assembly-name">[PROJECT TITLE]</span></h2></div>
+      <div class="view" id="view" tabindex="0" role="group" aria-label="3D model of [PROJECT TITLE]. Use the left and right arrow keys to turn it."></div>
+      <img class="fallback" src="../images/[your-project].jpg" alt="" width="1600" height="1200" loading="lazy">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="parts" id="parts-labels"></div>
+      <p class="now" id="now" aria-hidden="true"></p>
+      <button class="apart" id="apart" type="button" aria-pressed="false">Take apart</button>
+      <p class="hint">Drag to turn</p>
     </div>
   </section>
-  <section class="block" id="why">
-    <h2>Why I built it</h2>
-    <div class="text">
-      <p><!-- TODO -->[Why did you decide to build this?]</p>
+
+  <section class="ending">
+    <div id="result">
+      <h2>Result</h2>
+      <p>[How did it turn out?]</p>
+    </div>
+    <div id="next">
+      <h2>What I'd improve next</h2>
+      <p>[What would the next version change?]</p>
     </div>
   </section>
-  <section class="block" id="video">
-    <h2>Demo</h2>
-    <div class="clip">
-      <video controls preload="metadata" playsinline poster="../images/[your-project]-demo-poster.jpg"><source src="../videos/[your-project]-demo.mp4" type="video/mp4"><a href="../videos/[your-project]-demo.mp4">Download the demo clip</a></video>
-      <p>[Short caption for the clip.] <a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
-    </div>
-  </section>
-  <section class="block" id="prototype">
-    <h2 class="sr">Photos</h2>
-    <div class="shots n1">
-      <figure><a href="../images/[your-project]-1.jpg" data-zoom><img src="../images/[your-project]-1.jpg" loading="lazy" alt="[Alt text.]"></a><figcaption>[Caption]</figcaption></figure>
-    </div>
-  </section>
-  <section class="block" id="cad">
-    <h2>CAD</h2>
-    <div class="text">
-      <p>[What you designed in CAD.]</p>
-    </div>
-    <div class="shots n1">
-      <figure class="cad"><a href="../images/[your-project]-cad.jpg" data-zoom><img src="../images/[your-project]-cad.jpg" loading="lazy" alt="[Describe the CAD image.]"></a><figcaption>[Caption]</figcaption></figure>
-    </div>
-  </section>
-  <section class="block" id="testing">
-    <h2>Testing</h2>
-    <div class="text">
-      <p><!-- TODO -->[How did you test it?]</p>
-    </div>
-  </section>
-  <section class="block" id="challenges">
-    <h2>What didn't work</h2>
-    <div class="text">
-      <p><!-- TODO -->[What went wrong, and what you learned.]</p>
-    </div>
-  </section>
-  <section class="block" id="changed">
-    <h2>What I changed</h2>
-    <div class="text">
-      <p><!-- TODO -->[What you revised based on testing.]</p>
-    </div>
-  </section>
-  <section class="block" id="result">
-    <h2>Result</h2>
-    <div class="text">
-      <p><!-- TODO -->[How the finished build turned out.]</p>
-    </div>
-  </section>
-  <section class="block" id="next">
-    <h2>What I'd improve next</h2>
-    <div class="text">
-      <p><!-- TODO -->[What the next version would change.]</p>
-    </div>
-  </section>
-  <section class="block" id="tools">
-    <h2>Tools, materials and software</h2>
-    <div class="text">
+
+  <section class="facts">
+    <div id="parts" tabindex="-1">
+      <h2>Parts</h2>
       <table class="kit"><tbody>
         <tr><th scope="row">Microcontroller</th><td>[e.g. Arduino Uno]</td></tr>
         <tr><th scope="row">Drive</th><td>[e.g. 2× DC gear motors]</td></tr>
@@ -125,16 +129,14 @@
         <tr><th scope="row">Software</th><td>[e.g. Arduino sketch (C/C++)]</td></tr>
       </tbody></table>
     </div>
-  </section>
-  <section class="block" id="safety">
-    <h2>Safety and limits</h2>
-    <div class="text">
+    <div id="safety">
+      <h2>Safety and limits</h2>
       <p>This is a prototype, not a product or a build guide. Disconnect the batteries before changing any wiring, check polarity before reconnecting, and keep fingers, hair and cables clear of the wheels.</p>
       <p>[Known limits, such as accuracy, conditions it was tested in, and anything it should not be used for.]</p>
     </div>
   </section>
 </main>
-<nav aria-label="Next build"><a class="next" href="[next-project].html"><span>Next build</span>[Next project]</a></nav>
+<nav aria-label="Next build"><a class="next" href="[next-project].html"><span class="words"><span>Next build</span>[Next project]</span><img src="../images/[next-project].jpg" alt="" width="1600" height="1200" loading="lazy" style="object-position:50% 50%"></a></nav>
 <nav class="legal" aria-label="Legal">
   <p>© 2026 Amir Pourmohammadi</p>
   <p><a class="top-link" href="#top">Back to top</a></p>

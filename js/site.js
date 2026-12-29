@@ -3,6 +3,7 @@ import { sound, wireSound } from './sound.js';
 import { initHow } from './how.js';
 import { build } from './build.js';
 import { wireTheme } from './theme.js';
+import { load3D } from './load-3d.js';
 import { plotOnArrival } from './plot.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -149,23 +150,15 @@ initHow({ still, sound });
 const wanted = location.hash.match(/^#inside-(\w+)$/)?.[1];
 if (wanted) { build.set(wanted); addEventListener('load', () => $('#assembly').scrollIntoView()); }
 
-/* ---------- 3D assembly: loaded only when it is about to be needed ---------- */
-const assembly = $('#assembly');
-const flat = () => { assembly.classList.add('flat'); ScrollTrigger.refresh(); };
-function has3D() {
-  if (navigator.connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory < 2)) return false;
-  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+load3D($('#assembly'), { still, sound });
+
+/* ---------- Scroll cue ---------- */
+const cue = $('#cue');
+if (!still.matches) {
+  cue.classList.add('waiting');
+  addEventListener('scroll', () => cue.classList.remove('waiting'), { once: true, passive: true });
 }
-if (!has3D()) flat();
-else {
-  if (still.matches) assembly.classList.add('still');
-  const near = new IntersectionObserver(async ([entry]) => {
-    if (!entry.isIntersecting) return;
-    near.disconnect();
-    try {
-      const { initAssembly } = await import('./assembly.js');
-      initAssembly({ section: assembly, still: still.matches, sound });
-    } catch (err) { console.error(err); flat(); }
-  }, { rootMargin: '100% 0px' });
-  near.observe(assembly);
-}
+ScrollTrigger.create({
+  trigger: cue, start: 'top bottom-=72', end: 'bottom 40%',
+  onUpdate: (t) => cue.style.setProperty('--at', t.progress),
+});

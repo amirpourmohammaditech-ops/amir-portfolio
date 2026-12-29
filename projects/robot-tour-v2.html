@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/page.css">
 <script src="../js/intro.js"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
 <script src="../js/page.js" type="module"></script>
+<noscript><link rel="stylesheet" href="../css/no-script.css"></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,83 +38,84 @@
   <button class="sound" id="sound" type="button" role="switch" aria-checked="false">Sound<span class="switch" aria-hidden="true"></span></button>
   <button class="theme" id="theme" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </header>
-<main id="main">
-  <div class="opening">
-    <h1>Robot Tour v2</h1>
-    <div>
-    <p>An Arduino maze robot with a 3D-printed front guide and an orientation sensor.</p>
-    <a class="more" href="../index.html#inside-rt2">Take it apart in 3D</a>
+<main id="main" class="project">
+  <section class="cover">
+    <div class="say">
+      <h1>Robot Tour v2</h1>
+      <p class="sum">An Arduino maze robot with a 3D-printed front guide and an orientation sensor.</p>
+      <dl>
+        <div><dt>Steers with</dt><dd>BNO055 sensor</dd></div>
+        <div><dt>Moves with</dt><dd>2 TT motors, encoders</dd></div>
+        <div><dt>Runs on</dt><dd>8 AA batteries</dd></div>
+      </dl>
+      <p class="jump">
+        <a href="#testing">Watch it run</a>
+        <a href="#assembly">Take it apart in 3D</a>
+      </p>
     </div>
-  </div>
-  <img class="lead-photo" src="../images/robot-tour-v2-final.jpg" alt="Orange 3D-printed robot car with a long front guide arm, an Elegoo Arduino Uno, breadboard, and a tangle of jumper wires on a cutting mat." width="1600" height="1200">
-  <section class="block" id="problem">
-    <h2>The problem</h2>
-    <div class="text">
-      <p>Robot Tour v1 could drive and turn, but small errors in each turn added up and it missed the target. v2 needed tighter control.</p>
-    </div>
+    <div class="show"><img src="../images/robot-tour-v2-final.jpg" alt="Orange 3D-printed robot with a long front guide arm, an Arduino Uno, a breadboard and loops of jumper wire on a cutting mat." width="1600" height="1200" style="object-position:58% 60%"></div>
   </section>
-  <section class="block" id="why">
-    <h2>Why I built it</h2>
-    <div class="text">
+
+  <section class="step" id="problem">
+    <div class="say">
+      <h2>The problem</h2>
+      <p>Robot Tour v1 could drive and turn, but small errors in each turn added up and it missed the target. v2 needed tighter control.</p>
       <p>Robot Tour is a Science Olympiad event: drive a course and stop on a target point. I also wanted to learn how to use an orientation sensor.</p>
     </div>
+    <div class="show"><a href="../images/robot-tour-v2-front.jpg" data-zoom><img src="../images/robot-tour-v2-front.jpg" alt="Front view showing the U-shaped printed guide." width="1600" height="1200" loading="lazy" style="object-position:47% 50%;"></a></div>
   </section>
-  <section class="block" id="video">
-    <h2>Demo</h2>
-    <div class="clip">
-      <video controls preload="metadata" playsinline poster="../images/robot-tour-v2-demo-poster.jpg"><source src="../videos/robot-tour-v2-demo.mp4" type="video/mp4"><a href="../videos/robot-tour-v2-demo.mp4">Download the demo clip</a></video>
-      <p>Robot Tour v2 driving. <a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
-    </div>
-  </section>
-  <section class="block" id="prototype">
-    <h2 class="sr">Photos</h2>
-    <div class="shots n2">
-      <figure><a href="../images/robot-tour-v2-front.jpg" data-zoom><img src="../images/robot-tour-v2-front.jpg" loading="lazy" alt="Front-on view of the robot showing the U-shaped printed guide." width="1600" height="1200"></a><figcaption>Front view · printed guide</figcaption></figure>
-      <figure><a href="../images/robot-tour-v2-top.jpg" data-zoom><img src="../images/robot-tour-v2-top.jpg" loading="lazy" alt="Top-down view of the wiring, breadboard, and Arduino." width="1600" height="1200"></a><figcaption>Top-down · wiring layout</figcaption></figure>
-    </div>
-  </section>
-  <section class="block" id="cad">
-    <h2>CAD</h2>
-    <div class="text">
-      <p>I designed the chassis in CAD, then added a front guide arm to help the robot line up with the course.</p>
-    </div>
-    <div class="shots n1">
-      <figure class="cad"><a href="../images/electric-vehicle-v2-cad.jpg" data-zoom><img src="../images/electric-vehicle-v2-cad.jpg" loading="lazy" alt="CAD model of the printed chassis: a flat base with bracket walls and a curved cutout on one end." width="907" height="723"></a><figcaption>Chassis, designed in CAD</figcaption></figure>
-    </div>
-  </section>
-  <section class="block" id="testing">
-    <h2>Testing</h2>
-    <div class="text">
+  <section class="step" id="testing">
+    <div class="say">
+      <h2>Testing</h2>
       <p>I ran the course over and over, adjusting the turns, timing and sensor settings after each run.</p>
+      <p><a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
     </div>
+    <div class="show"><video controls muted loop playsinline preload="metadata" poster="../images/robot-tour-v2-demo-poster.jpg" aria-label="Robot Tour v2 driving across a wooden floor"><source src="../videos/robot-tour-v2-demo.mp4" type="video/mp4"></video></div>
   </section>
-  <section class="block" id="challenges">
-    <h2>What didn't work</h2>
-    <div class="text">
+  <section class="step" id="challenges">
+    <div class="say">
+      <h2>What didn't work</h2>
       <p>The motor encoders. I couldn't get reliable readings from them, so driving an exact distance stayed difficult.</p>
     </div>
+    <div class="show"><a href="../images/robot-tour-v2-top.jpg" data-zoom><img src="../images/robot-tour-v2-top.jpg" alt="Top view of the wiring, breadboard and Arduino." width="1600" height="1200" loading="lazy" style="object-position:50% 50%;"></a></div>
   </section>
-  <section class="block" id="changed">
-    <h2>What I changed</h2>
-    <div class="text">
+  <section class="step" id="changed">
+    <div class="say">
+      <h2>What I changed</h2>
       <p>v1 turned on timing alone, which drifted. v2 checks its real heading with a BNO055 sensor and corrects itself. I also added the guide arm and cleaned up the wiring.</p>
     </div>
+    <div class="show"><a href="../images/electric-vehicle-v2-cad.jpg" data-zoom class="cad"><img src="../images/electric-vehicle-v2-cad.jpg" alt="CAD model of the printed chassis: a flat base with bracket walls and a curved cutout on one end." width="907" height="723" loading="lazy"></a></div>
   </section>
-  <section class="block" id="result">
-    <h2>Result</h2>
-    <div class="text">
-      <p>More accurate and more consistent than v1. It followed the course and stopped closer to the target more often.</p>
+
+  <!-- The 3D model. data-model is the build's id in js/models.js -->
+  <section class="assembly solo" id="assembly" data-model="rt2" aria-labelledby="assembly-title">
+    <div class="rig">
+      <a class="skip" href="#parts">Skip the 3D view and read the parts list</a>
+      <div class="rig-head"><h2 id="assembly-title">Inside <span id="assembly-name">Robot Tour v2</span></h2></div>
+      <div class="view" id="view" tabindex="0" role="group" aria-label="3D model of Robot Tour v2. Use the left and right arrow keys to turn it."></div>
+      <img class="fallback" src="../images/robot-tour-v2-final.jpg" alt="" width="1600" height="1200" loading="lazy">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="parts" id="parts-labels"></div>
+      <p class="now" id="now" aria-hidden="true"></p>
+      <button class="apart" id="apart" type="button" aria-pressed="false">Take apart</button>
+      <p class="hint">Drag to turn</p>
     </div>
   </section>
-  <section class="block" id="next">
-    <h2>What I'd improve next</h2>
-    <div class="text">
+
+  <section class="ending">
+    <div id="result">
+      <h2>Result</h2>
+      <p>More accurate and more consistent than v1. It followed the course and stopped closer to the target more often.</p>
+    </div>
+    <div id="next">
+      <h2>What I'd improve next</h2>
       <p>Tune the turns further and test on more course layouts.</p>
     </div>
   </section>
-  <section class="block" id="tools">
-    <h2>Tools, materials and software</h2>
-    <div class="text">
+
+  <section class="facts">
+    <div id="parts" tabindex="-1">
+      <h2>Parts</h2>
       <table class="kit"><tbody>
         <tr><th scope="row">Microcontroller</th><td>Arduino Uno (Elegoo)</td></tr>
         <tr><th scope="row">Drive</th><td>2× TT gear motors with built-in encoders and yellow-hub wheels</td></tr>
@@ -124,16 +128,14 @@
         <tr><th scope="row">Software</th><td>Arduino IDE (C++)</td></tr>
       </tbody></table>
     </div>
-  </section>
-  <section class="block" id="safety">
-    <h2>Safety and limits</h2>
-    <div class="text">
+    <div id="safety">
+      <h2>Safety and limits</h2>
       <p>This is a prototype, not a product or a build guide. Disconnect the batteries before changing any wiring, check polarity before reconnecting, and keep fingers, hair and cables clear of the wheels.</p>
       <p>It has no obstacle detection, and its encoder readings are unreliable, so it may not stop at an exact point. Run it on the floor with clear space.</p>
     </div>
   </section>
 </main>
-<nav aria-label="Next build"><a class="next" href="electric-vehicle-v2.html"><span>Next build</span>Electric Vehicle v2</a></nav>
+<nav aria-label="Next build"><a class="next" href="electric-vehicle-v2.html"><span class="words"><span>Next build</span>Electric Vehicle v2</span><img src="../images/electric-vehicle-v2-final.jpg" alt="" width="1600" height="1200" loading="lazy" style="object-position:50% 60%"></a></nav>
 <nav class="legal" aria-label="Legal">
   <p>© 2026 Amir Pourmohammadi</p>
   <p><a class="top-link" href="#top">Back to top</a></p>

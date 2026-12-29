@@ -23,13 +23,14 @@ Then open <http://localhost:8000>.
 | `css/no-script.css` | What people without JavaScript see |
 | `js/site.js` | Project index, photo switching, opening demonstration |
 | `js/assembly.js` | The 3D viewer and its scroll sequence |
+| `js/load-3d.js` | Loads the 3D viewer when it is needed, or a photo instead |
 | `js/models.js` | The four 3D models |
 | `js/how.js` | The "how it works" simulations |
 | `js/sound.js` | All interface sounds |
 | `js/theme.js` | Light and dark mode |
 | `js/plot.js` | Text movement |
 | `js/build.js` | The build shared by the 3D view and the diagrams |
-| `js/page.js` | Sound switch and large photos on project pages |
+| `js/page.js` | Clips, 3D model and large photos on project pages |
 | `js/intro.js` | Applies light mode and starts the opening text movement |
 | `privacy.html`, `licenses.html` | Privacy and license pages |
 | `vendor/` | GSAP, ScrollTrigger, Motion and a trimmed Three.js |

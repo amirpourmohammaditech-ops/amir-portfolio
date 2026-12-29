@@ -20,7 +20,10 @@
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/page.css">
 <script src="../js/intro.js"></script>
+<script src="../vendor/gsap.min.js" defer></script>
+<script src="../vendor/ScrollTrigger.min.js" defer></script>
 <script src="../js/page.js" type="module"></script>
+<noscript><link rel="stylesheet" href="../css/no-script.css"></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,73 +38,78 @@
   <button class="sound" id="sound" type="button" role="switch" aria-checked="false">Sound<span class="switch" aria-hidden="true"></span></button>
   <button class="theme" id="theme" type="button" aria-label="Switch to light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
 </header>
-<main id="main">
-  <div class="opening">
-    <h1>Electric Vehicle v1</h1>
-    <div>
-    <p>My first electric vehicle, driven on timing.</p>
-    <a class="more" href="../index.html#inside-ev1">Take it apart in 3D</a>
+<main id="main" class="project">
+  <section class="cover">
+    <div class="say">
+      <h1>Electric Vehicle v1</h1>
+      <p class="sum">My first electric vehicle, driven on timing.</p>
+      <dl>
+        <div><dt>Steers with</dt><dd>Timing</dd></div>
+        <div><dt>Moves with</dt><dd>TT motors</dd></div>
+        <div><dt>Runs on</dt><dd>8 AA batteries</dd></div>
+      </dl>
+      <p class="jump">
+        <a href="#problem">Watch it run</a>
+        <a href="#assembly">Take it apart in 3D</a>
+      </p>
     </div>
-  </div>
-  <img class="lead-photo" style="object-position:50% 22%" src="../images/electric-vehicle-v1-demo-poster.jpg" alt="Video still of the first electric vehicle prototype driving on a desk." width="1080" height="1080">
-  <section class="block" id="problem">
-    <h2>The problem</h2>
-    <div class="text">
+    <div class="show"><img src="../images/electric-vehicle-v1-build.jpg" alt="The first electric vehicle on concrete beside a tape measure: a black battery box, an Arduino and two yellow-hub wheels." width="1206" height="1577" style="object-position:50% 45%"></div>
+  </section>
+
+  <section class="step" id="problem">
+    <div class="say">
+      <h2>The problem</h2>
       <p>Travel a set distance of 8–10 meters in 10–20 seconds, on no more than eight AA batteries.</p>
-    </div>
-  </section>
-  <section class="block" id="why">
-    <h2>Why I built it</h2>
-    <div class="text">
       <p>It was a Science Olympiad challenge. I represented my school at the regional competition.</p>
+      <p><a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
     </div>
+    <div class="show"><video controls muted loop playsinline preload="metadata" poster="../images/electric-vehicle-v1-demo-poster.jpg" aria-label="Electric Vehicle v1 driving beside a tape measure"><source src="../videos/electric-vehicle-v1-demo.mp4" type="video/mp4"></video></div>
   </section>
-  <section class="block" id="video">
-    <h2>Demo</h2>
-    <div class="clip square">
-      <video controls preload="metadata" playsinline poster="../images/electric-vehicle-v1-demo-poster.jpg"><source src="../videos/electric-vehicle-v1-demo.mp4" type="video/mp4"><a href="../videos/electric-vehicle-v1-demo.mp4">Download the demo clip</a></video>
-      <p>A test run beside the measuring tape. <a href="https://www.youtube.com/@amirduino">Watch the full build on YouTube</a></p>
-    </div>
-  </section>
-  <section class="block" id="prototype">
-    <h2 class="sr">Photos</h2>
-    <div class="shots n1">
-      <figure class="tall"><a href="../images/electric-vehicle-v1-build.jpg" data-zoom><img src="../images/electric-vehicle-v1-build.jpg" loading="lazy" alt="The first electric vehicle prototype build." width="1206" height="1577"></a><figcaption>Electric Vehicle v1 · build</figcaption></figure>
-    </div>
-  </section>
-  <section class="block" id="testing">
-    <h2>Testing</h2>
-    <div class="text">
+  <section class="step" id="testing">
+    <div class="say">
+      <h2>Testing</h2>
       <p>I ran it outdoors with a measuring tape and stopwatch, trying different distances and times and adjusting the code after each run.</p>
     </div>
+    <div class="show"><a href="../images/electric-vehicle-v1-demo-poster.jpg" data-zoom><img src="../images/electric-vehicle-v1-demo-poster.jpg" alt="The vehicle at the start of a measured run." width="1080" height="1080" loading="lazy" style="object-position:50% 40%;"></a></div>
   </section>
-  <section class="block" id="challenges">
-    <h2>What didn't work</h2>
-    <div class="text">
+  <section class="step" id="challenges">
+    <div class="say">
+      <h2>What didn't work</h2>
       <p>Distance. The run time was always accurate, but the motors were inconsistent and slowed as the batteries drained, so the same time covered different distances.</p>
-    </div>
-  </section>
-  <section class="block" id="changed">
-    <h2>What I changed</h2>
-    <div class="text">
       <p>I tuned the code and the vehicle after each round of testing, which made its runs more consistent.</p>
     </div>
+    <div class="show"><a href="../images/electric-vehicle-v1-build.jpg" data-zoom><img src="../images/electric-vehicle-v1-build.jpg" alt="Close view of the Arduino, motor driver and wiring." width="1206" height="1577" loading="lazy" style="object-position:52% 30%;transform:scale(1.5);transform-origin:52% 30%;"></a></div>
   </section>
-  <section class="block" id="result">
-    <h2>Result</h2>
-    <div class="text">
-      <p>It completed the challenge.</p>
+
+  <!-- The 3D model. data-model is the build's id in js/models.js -->
+  <section class="assembly solo" id="assembly" data-model="ev1" aria-labelledby="assembly-title">
+    <div class="rig">
+      <a class="skip" href="#parts">Skip the 3D view and read the parts list</a>
+      <div class="rig-head"><h2 id="assembly-title">Inside <span id="assembly-name">Electric Vehicle v1</span></h2></div>
+      <div class="view" id="view" tabindex="0" role="group" aria-label="3D model of Electric Vehicle v1. Use the left and right arrow keys to turn it."></div>
+      <img class="fallback" src="../images/electric-vehicle-v1-build.jpg" alt="" width="1206" height="1577" loading="lazy">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="parts" id="parts-labels"></div>
+      <p class="now" id="now" aria-hidden="true"></p>
+      <button class="apart" id="apart" type="button" aria-pressed="false">Take apart</button>
+      <p class="hint">Drag to turn</p>
     </div>
   </section>
-  <section class="block" id="next">
-    <h2>What I'd improve next</h2>
-    <div class="text">
+
+  <section class="ending">
+    <div id="result">
+      <h2>Result</h2>
+      <p>It completed the challenge.</p>
+    </div>
+    <div id="next">
+      <h2>What I'd improve next</h2>
       <p>Better motors, and encoders to measure distance. That became v2.</p>
     </div>
   </section>
-  <section class="block" id="tools">
-    <h2>Tools, materials and software</h2>
-    <div class="text">
+
+  <section class="facts">
+    <div id="parts" tabindex="-1">
+      <h2>Parts</h2>
       <table class="kit"><tbody>
         <tr><th scope="row">Microcontroller</th><td>Arduino Uno</td></tr>
         <tr><th scope="row">Drive</th><td>TT gear motors</td></tr>
@@ -111,16 +119,14 @@
         <tr><th scope="row">Software</th><td>Arduino IDE with C++</td></tr>
       </tbody></table>
     </div>
-  </section>
-  <section class="block" id="safety">
-    <h2>Safety and limits</h2>
-    <div class="text">
+    <div id="safety">
+      <h2>Safety and limits</h2>
       <p>This is a prototype, not a product or a build guide. Disconnect the batteries before changing any wiring, check polarity before reconnecting, and keep fingers, hair and cables clear of the wheels.</p>
       <p>It stops on time, not distance, and slows as the batteries drain. It has no obstacle detection. Run it on the floor with clear space.</p>
     </div>
   </section>
 </main>
-<nav aria-label="Next build"><a class="next" href="robot-tour-v2.html"><span>Next build</span>Robot Tour v2</a></nav>
+<nav aria-label="Next build"><a class="next" href="robot-tour-v2.html"><span class="words"><span>Next build</span>Robot Tour v2</span><img src="../images/robot-tour-v2-final.jpg" alt="" width="1600" height="1200" loading="lazy" style="object-position:58% 60%"></a></nav>
 <nav class="legal" aria-label="Legal">
   <p>© 2026 Amir Pourmohammadi</p>
   <p><a class="top-link" href="#top">Back to top</a></p>

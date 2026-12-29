@@ -17,7 +17,8 @@ const INK = {
 const DRAFT = new Color(), EDGE = new Color(), PAGE = new Color();
 
 export function initAssembly({ section, still, sound }) {
-  const view = section.querySelector('#view'), partsBox = section.querySelector('#parts');
+  const only = section.dataset.model; // set on project pages, which show a single build
+  const view = section.querySelector('#view'), partsBox = section.querySelector('.parts');
   const wires = section.querySelector('#wires'), now = section.querySelector('#now');
   const title = section.querySelector('#assembly-name');
   const small = matchMedia('(max-width: 900px)');
@@ -152,7 +153,12 @@ export function initAssembly({ section, still, sound }) {
 
   /* ---- Position in the sequence. A part unlatching or seating makes one soft click. ---- */
   const drive = { at: 0 }, draft = { real: 1, drawn: still ? 1 : 0 };
+  const gauge = section.querySelector('#gauge');
   function seek(quiet) {
+    if (gauge) {
+      gauge.style.setProperty('--at', drive.at);
+      gauge.firstElementChild.textContent = drive.at > 0.97 ? 'All apart' : 'Keep scrolling';
+    }
     const before = model.list.map((p) => p.out > 0.04);
     model.take.progress(drive.at);
     if (!quiet) for (const [i, p] of model.list.entries()) {
@@ -189,8 +195,7 @@ export function initAssembly({ section, still, sound }) {
     Object.assign(draft, { real: 0, drawn: 0 });
     gsap.timeline({ onUpdate: ask }).to(draft, { drawn: 1, duration: 0.8, ease: 'power1.inOut' }).to(draft, { real: 1, duration: 0.4, ease: 'none' }, '-=0.15');
   }
-  wireChooser(section.querySelector('#models'), sound);
-  build.onChange(choose);
+  if (!only) { wireChooser(section.querySelector('#models'), sound); build.onChange(choose); }
 
   /* ---- Drawing a frame, only when something changed ---- */
   const hand = { turn: 0 };
@@ -281,14 +286,14 @@ export function initAssembly({ section, still, sound }) {
   }
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; ask(); }).observe(view);
 
-  choose(build.id);
+  choose(only || build.id);
   new ResizeObserver(size).observe(view);
   document.fonts.ready.then(size);
   section.classList.add('loaded');
   const first = new IntersectionObserver(([e]) => { if (e.isIntersecting) { first.disconnect(); arrive(); } }, { threshold: 0.35 });
   first.observe(view);
 
-  if (still) {
+  if (still || only) {
     drive.at = 0.2;
     seek(true);
     const button = section.querySelector('#apart');
@@ -296,9 +301,9 @@ export function initAssembly({ section, still, sound }) {
       const open = button.getAttribute('aria-pressed') !== 'true';
       button.setAttribute('aria-pressed', String(open));
       button.textContent = open ? 'Put together' : 'Take apart';
-      drive.at = open ? 1 : 0.2;
-      seek(true);
-      sound.pick(open);
+      if (still) { drive.at = open ? 1 : 0.2; seek(true); sound.pick(open); return; }
+      // each part clicks as it leaves or meets its seat
+      gsap.to(drive, { at: open ? 0.94 : 0.2, duration: 2.6, ease: 'power1.inOut', overwrite: true, onUpdate: () => seek(false) });
     });
   } else {
     gsap.to(drive, {
