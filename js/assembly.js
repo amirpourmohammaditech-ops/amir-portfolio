@@ -45,11 +45,11 @@ export function initAssembly({ section, still, sound }) {
   /* ---- Build a model the first time it is chosen ---- */
   const svg = (tag) => document.createElementNS('http://www.w3.org/2000/svg', tag);
   const built = {};
-  let model = null, held = null;
+  let model = null, held = null, seen = false;
 
   function make(id) {
     const def = MODELS[id], parts = {}, slides = [];
-    const m = { id, def, parts, slides, body: new Group(), labels: document.createElement('div'), wires: svg('g'), rig: { solid: 0, yaw: -0.95 } };
+    const m = { id, def, parts, slides, drawn: [], body: new Group(), labels: document.createElement('div'), wires: svg('g'), rig: { solid: 0, yaw: -0.95 } };
     for (const [part, [name, detail, side, offset, anchor]] of Object.entries(def.parts)) {
       parts[part] = {
         id: part, name, detail, side, offset, group: new Group(), anchor: new Vector3(...anchor), out: 0, dim: 0,
@@ -84,7 +84,11 @@ export function initAssembly({ section, still, sound }) {
         mesh.position.set(x, y, z);
         if (rot) mesh.rotation.set(...rot);
         mesh.castShadow = mesh.receiveShadow = true;
-        if (edges) mesh.add(new LineSegments(new EdgesGeometry(geometry, 28), parts[part].edges));
+        if (edges) {
+          const lines = new EdgesGeometry(geometry, 28);
+          m.drawn.push([lines, lines.attributes.position.count]);
+          mesh.add(new LineSegments(lines, parts[part].edges));
+        }
         (into || parts[part].group).add(mesh);
       },
     });
@@ -130,7 +134,7 @@ export function initAssembly({ section, still, sound }) {
   }
 
   /* ---- Position in the sequence. A part unlatching or seating makes one soft click. ---- */
-  const drive = { at: 0 }, draft = { real: 1 };
+  const drive = { at: 0 }, draft = { real: 1, drawn: still ? 1 : 0 };
   function seek(quiet) {
     const before = model.list.map((p) => p.out > 0.04);
     model.take.progress(drive.at);
@@ -158,8 +162,15 @@ export function initAssembly({ section, still, sound }) {
     view.setAttribute('aria-label', `3D model of ${model.def.name}. Use the left and right arrow keys to turn it.`);
     seek(true);
     size();
-    // the new model arrives as a drawing, then takes on its materials
-    if (!still) gsap.fromTo(draft, { real: 0 }, { real: 1, duration: 0.45, delay: 0.08, ease: 'none', overwrite: true, onUpdate: ask });
+    if (seen) arrive();
+  }
+  // A model arrives as a drawing being plotted, then takes on its materials
+  function arrive() {
+    seen = true;
+    if (still) return;
+    gsap.killTweensOf(draft);
+    Object.assign(draft, { real: 0, drawn: 0 });
+    gsap.timeline({ onUpdate: ask }).to(draft, { drawn: 1, duration: 0.8, ease: 'power1.inOut' }).to(draft, { real: 1, duration: 0.4, ease: 'none' }, '-=0.15');
   }
   wireChooser(section.querySelector('#models'), sound);
   build.onChange(choose);
@@ -175,10 +186,11 @@ export function initAssembly({ section, still, sound }) {
     const { def, list, rig, slides } = model;
     const open = Math.max(...list.map((p) => p.offset[1] * p.out)) / model.high; // how tall the stack is now
     turntable.rotation.y = rig.yaw + hand.turn;
+    for (const [lines, count] of model.drawn) lines.setDrawRange(0, Math.ceil(count * draft.drawn / 2) * 2);
     for (const p of list) {
       p.group.position.set(...p.offset.map((n) => n * p.out));
       const real = rig.solid * draft.real * (1 - p.dim);
-      for (const { material, base } of p.paints.values()) material.color.lerpColors(DRAFT, base, real);
+      for (const { material, base } of p.paints.values()) material.color.lerpColors(DRAFT, base, real).multiplyScalar(0.35 + 0.65 * draft.drawn);
       p.edges.opacity = MathUtils.lerp(p.dim ? 0.3 : 0.85, def.edge ?? 0.16, real);
     }
     for (const { part, side, distance, group } of slides) group.position.z = side * distance * part.out;
@@ -255,6 +267,9 @@ export function initAssembly({ section, still, sound }) {
   choose(build.id);
   new ResizeObserver(size).observe(view);
   document.fonts.ready.then(size);
+  section.classList.add('loaded');
+  const first = new IntersectionObserver(([e]) => { if (e.isIntersecting) { first.disconnect(); arrive(); } }, { threshold: 0.35 });
+  first.observe(view);
 
   if (still) {
     drive.at = 0.2;

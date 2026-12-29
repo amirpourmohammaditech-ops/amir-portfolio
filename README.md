@@ -16,17 +16,19 @@ Then open <http://localhost:8000>.
 
 | Path | What it is |
 |---|---|
-| `index.html` | Homepage: project index, 3D view, how each build works, specs, about, contact |
+| `index.html` | Homepage: project index, 3D view, how each build works, specs, about, contact links |
 | `projects/` | One page per build, plus `project-template.html` |
 | `css/site.css` | Colors, type, header and homepage |
-| `css/page.css` | Project pages, 404 and thank-you |
-| `js/site.js` | Project index, photo shutter, contact form |
+| `css/page.css` | Project pages, privacy, licenses and 404 |
+| `js/site.js` | Project index, photo shutter, opening demonstration |
 | `js/assembly.js` | The 3D viewer and its scroll sequence |
 | `js/models.js` | The four 3D models |
 | `js/how.js` | The "how it works" simulations |
 | `js/sound.js` | All interface sounds |
 | `js/build.js` | The build shared by the 3D view and the diagrams |
 | `js/page.js` | Sound switch and large photos on project pages |
+| `js/intro.js`, `js/uncover.js` | The opening movement |
+| `privacy.html`, `licenses.html` | Privacy and license pages |
 | `vendor/` | GSAP, ScrollTrigger, Motion and a trimmed Three.js |
 | `fonts/` | Geist and Geist Mono, with their license |
 
@@ -52,6 +54,15 @@ The models are simplified and estimated from photos, not exported from CAD. Dime
 - Without WebGL, or with data saver on, a photo takes the place of the model.
 - Sound is off until the visitor switches it on. Every sound is made in code, so there are no audio files.
 
-## Contact form
+## Privacy
 
-The form posts to Formspree. Its address is the form's `action` in `index.html`.
+The site has no accounts, forms, analytics, cookies or third-party requests. Keep it that way:
+
+- Every page carries a Content-Security-Policy that blocks anything not served from this site, and blocks scripts from sending data at all. An embed or outside font will not load.
+- The only thing stored is the sound setting, in `sessionStorage`, cleared when the tab closes.
+- `privacy.html` describes this. Update it if the site's behavior or host changes.
+- Before adding photos or videos, remove their location, date and device details.
+
+## Licenses
+
+Third-party notices are in `vendor/LICENSES.txt` and `fonts/Geist-OFL.txt`, and listed on `licenses.html`. Update them when a library changes.

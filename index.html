@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="same-origin">
 <title>amirtechlab | Amir Pourmohammadi</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Electronics and 3D-printed hardware by Amir.">
@@ -17,6 +19,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script src="js/intro.js"></script>
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/site.js" type="module"></script>
@@ -68,7 +71,10 @@
         </div>
       </div>
     </div>
-    <p class="about-pick" id="pick-text">An Arduino maze robot with a 3D-printed front guide and an orientation sensor.</p>
+    <div>
+      <p class="about-pick" id="pick-text">An Arduino maze robot with a 3D-printed front guide and an orientation sensor.</p>
+      <p class="note how-to"><span class="mouse">Hover to preview. Click to open.</span><span class="touch">Tap to preview. Tap again to open.</span></p>
+    </div>
   </div>
   <div class="photos">
     <img class="photo" id="photo-rt2" src="images/robot-tour-v2-front.webp" alt="Front view of the orange robot showing its U-shaped printed guide." style="z-index:1;object-position:47% 50%">
@@ -81,11 +87,13 @@
     <div class="photo empty" id="photo-x2">[Photo of experiment two]</div>
   </div>
   <div class="leader" id="leader" aria-hidden="true"><i></i><b></b></div>
+  <svg class="ghost" id="ghost" viewBox="0 0 24 28" aria-hidden="true"><path d="M3 2 L3 22 L8.5 17 L12 25 L15.5 23.5 L12 15.8 L19.5 15.8 Z"/></svg>
 </section>
 
 <!-- ===== 3D assembly ===== -->
 <section class="assembly" id="assembly" aria-labelledby="assembly-title">
   <div class="rig">
+    <a class="skip" href="#parts-list">Skip the 3D view and read the parts list</a>
     <div class="rig-head">
       <h2 id="assembly-title">Inside <span id="assembly-name">Robot Tour v2</span></h2>
       <div class="tabs" id="models" role="group" aria-label="Choose a model"></div>
@@ -95,7 +103,7 @@
     <svg class="wires" id="wires" aria-hidden="true"></svg>
     <div class="parts" id="parts"></div>
     <p class="now" id="now" aria-hidden="true"></p>
-    <p class="note">Simplified models. Wiring not shown.</p>
+    <p class="note">Simplified models, not for fabrication. Wiring not shown.</p>
     <button class="apart" id="apart" type="button" aria-pressed="false">Take apart</button>
     <p class="hint">Drag to turn</p>
   </div>
@@ -128,7 +136,7 @@
 <!-- ===== Specs ===== -->
 <section class="specs" id="specs" aria-labelledby="specs-title">
   <h2 id="specs-title">Specs</h2>
-  <div class="scroll" tabindex="0" role="region" aria-labelledby="specs-title">
+  <div class="scroll" tabindex="0" role="region" aria-label="Specs table">
   <table>
     <thead><tr><th scope="col">Part</th><th scope="col">Robot Tour v2</th><th scope="col">Electric Vehicle v2</th><th scope="col">Robot Tour v1</th><th scope="col">Electric Vehicle v1</th></tr></thead>
     <tbody>
@@ -141,6 +149,15 @@
     </tbody>
   </table>
   </div>
+  <details>
+    <summary>Parts in each 3D model</summary>
+    <div class="partlists" id="parts-list" tabindex="-1">
+      <div><h3>Robot Tour v2</h3><ul><li>3D-printed chassis with front guide</li><li>Chassis cover</li><li>Arduino Uno (Elegoo)</li><li>BNO055 orientation sensor</li><li>TB6612FNG motor driver</li><li>Two TT gear motors with encoders</li><li>Two wheels</li><li>Breadboard</li><li>Push button</li><li>Battery pack, 8 AA</li></ul></div>
+      <div><h3>Electric Vehicle v2</h3><ul><li>3D-printed box chassis</li><li>Chassis cover</li><li>Arduino Uno</li><li>TB6612FNG motor driver</li><li>Two TT gear motors with encoders</li><li>Two wheels</li><li>Breadboard</li><li>Push button</li><li>Battery pack, 8 AA</li></ul></div>
+      <div><h3>Robot Tour v1</h3><ul><li>Round base plate, designed in CAD</li><li>Top deck on four standoffs</li><li>Arduino Uno</li><li>GY-521 motion sensor</li><li>TB6612FNG motor driver</li><li>Two TT gear motors, no encoders</li><li>Two wheels</li><li>Breadboard</li><li>Push button</li><li>Battery pack in its own enclosure</li></ul></div>
+      <div><h3>Electric Vehicle v1</h3><ul><li>Rectangular frame with motor bracket</li><li>Arduino Uno</li><li>TB6612FNG motor driver</li><li>TT gear motors</li><li>Two wheels</li><li>Breadboard</li><li>Push button</li><li>Battery pack, 8 AA</li></ul></div>
+    </div>
+  </details>
 </section>
 </main>
 
@@ -151,23 +168,14 @@
   </div>
   <div id="contact">
     <h2>Contact</h2>
-    <form name="contact" method="POST" action="https://formspree.io/f/mnjkyqyg" id="contactForm" novalidate>
-      <!-- Where Formspree sends visitors if JavaScript is off -->
-      <input type="hidden" name="_next" value="https://amirtechlab.dev/thank-you.html">
-      <input type="hidden" name="_subject" value="New message from amirtechlab.dev">
-      <!-- Honeypot: people never see this; Formspree drops anything that fills it in -->
-      <p class="hp" aria-hidden="true"><label>Leave this empty: <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
-      <p><label for="name">Name</label><input type="text" id="name" name="name" autocomplete="name" required></p>
-      <p><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required></p>
-      <p class="wide"><label for="subject">Subject</label><input type="text" id="subject" name="subject" required></p>
-      <p class="wide"><label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea></p>
-      <button class="run" type="submit" id="submitBtn">Send message</button>
-      <p class="status" id="formStatus" role="status"></p>
-    </form>
     <p class="links"><a href="mailto:amirpourmohammadi.tech@gmail.com">amirpourmohammadi.tech@gmail.com</a>
     <a href="https://www.youtube.com/@amirduino">YouTube, @amirduino</a>
     <a href="https://github.com/amirpourmohammaditech-ops">GitHub</a></p>
   </div>
 </footer>
+<nav class="legal" aria-label="Legal">
+  <p>© 2026 Amir Pourmohammadi</p>
+  <p><a href="privacy.html">Privacy</a> <a href="licenses.html">Licenses</a></p>
+</nav>
 </body>
 </html>

@@ -1,7 +1,12 @@
 // Project pages: sound switch, and photos that open large.
 import { sound, wireSound } from './sound.js';
+import { uncover } from './uncover.js';
 
 wireSound(document.querySelector('#sound'));
+
+const lead = document.querySelector('.lead-photo');
+if (lead) uncover(lead, lead); else document.documentElement.classList.remove('covered');
+document.querySelector('.next')?.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sound.hover(3); });
 
 const photos = document.querySelectorAll('[data-zoom]');
 if (photos.length) {

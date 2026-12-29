@@ -1,4 +1,4 @@
-/* Project pages, 404 and thank-you. Colors, type and header come from site.css. */
+/* Project pages, privacy, licenses and 404. Colors, type and header come from site.css. */
 .opening{display:grid;grid-template-columns:7fr 5fr;gap:24px 6%;align-items:end;padding:clamp(56px,11vh,120px) var(--pad) 48px}
 .opening h1,.plain h1{max-width:none;margin:0;font-size:clamp(2.5rem,6.4vw,5.5rem);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--paper);text-wrap:balance}
 .opening p{font-size:20px;line-height:1.5;color:var(--quiet)}
@@ -28,7 +28,7 @@ main:not(.plain){padding-bottom:clamp(88px,14vh,140px)}
 .clip.square video{width:min(100%,560px)}
 .clip p{margin-top:12px;font-size:16px;color:var(--quiet)}
 .clip a{color:var(--paper)}
-.kit{min-width:0;font-size:17px}
+.kit{min-width:0;font-size:17px;overflow-wrap:anywhere}
 .kit th{width:36%;font-weight:500;color:var(--quiet)}
 .kit tr:first-child :is(th,td){border-top:0;padding-top:4px}
 .next{display:block;padding:clamp(48px,9vh,88px) var(--pad);background:var(--navy);font-size:clamp(2rem,5vw,4.25rem);line-height:1.1;letter-spacing:-.04em;font-weight:600;text-decoration:none}
@@ -47,3 +47,9 @@ dialog p{text-align:center;font-size:16px;color:var(--quiet)}
   .lead-photo{height:auto;aspect-ratio:4/3}
   .shots.n2,.shots.n3{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Privacy and licenses */
+.doc{padding:clamp(56px,11vh,120px) var(--pad) clamp(88px,14vh,140px)}
+.doc h1{max-width:none;margin:0;font-size:clamp(2.5rem,6.4vw,5.5rem);line-height:1;letter-spacing:-.04em;font-weight:600;color:var(--paper)}
+.doc .updated{margin-top:20px;font:400 14px/1.5 var(--font-mono);color:var(--quiet)}
+.doc .block{padding-inline:0}

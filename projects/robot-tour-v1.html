@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="same-origin">
 <title>Robot Tour v1 | amirtechlab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Robot Tour v1: a first Arduino maze robot on a round stacked chassis, driving and turning on timing.">
@@ -17,6 +19,7 @@
 <link rel="preload" href="../fonts/Geist-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/page.css">
+<script src="../js/intro.js"></script>
 <script src="../js/page.js" type="module"></script>
 </head>
 <body>
@@ -113,7 +116,18 @@
       </tbody></table>
     </div>
   </section>
+  <section class="block" id="safety">
+    <h2>Safety and limits</h2>
+    <div class="text">
+      <p>This is a prototype, not a product or a build guide. Disconnect the batteries before changing any wiring, check polarity before reconnecting, and keep fingers, hair and cables clear of the wheels.</p>
+      <p>It moves on timing alone, so distances and turns vary. It has no obstacle detection. Run it on the floor with clear space.</p>
+    </div>
+  </section>
 </main>
-<a class="next" href="electric-vehicle-v1.html"><span>Next build</span>Electric Vehicle v1</a>
+<nav aria-label="Next build"><a class="next" href="electric-vehicle-v1.html"><span>Next build</span>Electric Vehicle v1</a></nav>
+<nav class="legal" aria-label="Legal">
+  <p>© 2026 Amir Pourmohammadi</p>
+  <p><a href="../privacy.html">Privacy</a> <a href="../licenses.html">Licenses</a></p>
+</nav>
 </body>
 </html>

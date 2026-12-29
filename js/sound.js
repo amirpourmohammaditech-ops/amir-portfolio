@@ -51,6 +51,8 @@ function ready(name, gap = 0) {
 export const sound = {
   // The header switch: up when it comes on, down when it goes off
   toggle(up) { if (ready('toggle')) { key(note(up ? 2 : 4), 0.2, 0.09); key(note(up ? 4 : 2), 0.2, 0.13, 0.07); } },
+  // Pointing at a project name or the next build: the same note, much quieter
+  hover(i = 0) { if (ready('hover', 90)) key(note(2 + i), 0.09, 0.12, 0, 0.35); },
   // Choosing something: its place in the row sets the note
   choose(i = 0) { if (ready('choose', 60)) key(note(2 + i), 0.24, 0.13); },
   // Lifting one part out, and putting it back

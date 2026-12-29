@@ -2,6 +2,7 @@ import { animate } from '../vendor/motion-mini.min.js';
 import { sound, wireSound } from './sound.js';
 import { initHow } from './how.js';
 import { build } from './build.js';
+import { uncover } from './uncover.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -50,7 +51,11 @@ function select(pick) {
 
 let firstTap = false;
 $$('.pick').forEach((pick) => {
-  pick.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') select(pick); });
+  pick.addEventListener('pointerenter', (e) => {
+    if (e.pointerType !== 'mouse' || pick === current) return;
+    sound.hover([...pick.parentElement.children].indexOf(pick));
+    select(pick);
+  });
   pick.addEventListener('focus', () => { if (pick.matches(':focus-visible')) select(pick); });
   // On touch, the first tap previews and the second opens
   pick.addEventListener('pointerdown', (e) => { firstTap = e.pointerType === 'touch' && pick !== current; });
@@ -85,11 +90,48 @@ tabs.forEach((tab, i) => {
     openTab(next);
   });
 });
-document.fonts.ready.then(() => {
+const opened = Promise.all([document.fonts.ready, uncover(photos, $('#photo-' + current.dataset.photo))]);
+opened.then(() => {
+  leader.classList.add('set');
   placeLeader(true);
   let first = true; // the observer reports once on start; only react to real resizes
   new ResizeObserver(() => { if (!first) placeLeader(false); first = false; }).observe(stage);
 });
+
+/* ---------- A short demonstration: a pointer runs down the names once ----------
+   Only for someone arriving from elsewhere, and it stops at their first move. */
+const ghost = $('#ghost');
+async function demonstrate() {
+  if (still.matches || document.hidden || scrollY > 40 || location.hash || document.referrer.startsWith(location.origin)) return;
+  let stopped = false;
+  const stop = () => { stopped = true; ghost.classList.remove('on'); };
+  $('.lists').addEventListener('pointerenter', stop, { once: true });
+  for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(type, stop, { once: true, passive: true });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const mouse = matchMedia('(hover: hover)').matches, names = $$('.list:not([hidden]) .pick');
+  const at = (pick) => {
+    const s = stage.getBoundingClientRect(), p = pick.getBoundingClientRect();
+    return `translate(${p.left - s.left + Math.min(p.width * 0.62, 300)}px, ${p.top - s.top + p.height * 0.55}px)`;
+  };
+  await wait(700);
+  if (stopped) return;
+  let from = at(names[0]);
+  ghost.style.transform = from;
+  if (mouse) ghost.classList.add('on');
+  await wait(350);
+  for (const name of [...names.slice(1), names[0]]) {
+    if (stopped) return;
+    const to = at(name);
+    if (mouse) animate(ghost, { transform: [from, to] }, { duration: 0.32, ease: TRAVEL });
+    from = to;
+    await wait(mouse ? 170 : 0);
+    if (stopped) return;
+    select(name);
+    await wait(620);
+  }
+  stop();
+}
+opened.then(demonstrate);
 
 /* ---------- Control loop ---------- */
 initHow({ still, sound });
@@ -97,24 +139,6 @@ initHow({ still, sound });
 /* ---------- Links such as #inside-ev1 open the 3D view on that build ---------- */
 const wanted = location.hash.match(/^#inside-(\w+)$/)?.[1];
 if (wanted) { build.set(wanted); addEventListener('load', () => $('#assembly').scrollIntoView()); }
-
-/* ---------- Contact form (Formspree; its address is the form's action) ---------- */
-const form = $('#contactForm'), note = $('#formStatus'), send = $('#submitBtn');
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (!form.checkValidity()) { note.textContent = 'Please fill in every field.'; form.reportValidity(); return; }
-  send.disabled = true;
-  note.textContent = 'Sending…';
-  try {
-    const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-    if (!res.ok) throw new Error(res.status);
-    form.reset();
-    location.href = 'thank-you.html';
-  } catch {
-    note.textContent = "That didn't send. Email amirpourmohammadi.tech@gmail.com or try again.";
-  }
-  send.disabled = false;
-});
 
 /* ---------- 3D assembly: loaded only when it is about to be needed ---------- */
 const assembly = $('#assembly');
