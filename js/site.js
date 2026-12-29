@@ -27,7 +27,7 @@ const pickEdge = () => {
   for (let el = current; el && el !== stage; el = el.offsetParent) x += el.offsetLeft;
   return x;
 };
-function placeLeader(run) {
+function placeLeader(run, quick) {
   if (getComputedStyle(leader).display === 'none') return;
   const s = stage.getBoundingClientRect(), p = current.getBoundingClientRect();
   // the name slides 16px as it is chosen, so measure where it will come to rest
@@ -40,13 +40,14 @@ function placeLeader(run) {
   moves = [];
   line.style.transform = ring.style.transform = '';
   if (!run || still.matches) return;
-  moves.push(
-    animate(ring, { transform: [`translateY(${from - y}px)`, 'translateY(0px)'] }, { duration: 0.2, ease: TRAVEL }),
+  moves.push(animate(ring, { transform: [`translateY(${from - y}px)`, 'translateY(0px)'] }, { duration: quick ? 0.14 : 0.2, ease: TRAVEL }));
+  // in the quick run the line stays drawn and only moves from name to name
+  if (!quick) moves.push(
     animate(line, { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 0.22, delay: 0.1, ease: TRAVEL }),
   );
 }
 
-function select(pick) {
+function select(pick, quick) {
   if (pick === current) return;
   current.classList.remove('on');
   pick.classList.add('on');
@@ -55,7 +56,7 @@ function select(pick) {
   const photo = $('#photo-' + pick.dataset.photo);
   photo.style.zIndex = ++top;
   photo.classList.add('shown');
-  placeLeader(true);
+  placeLeader(true, quick);
 }
 
 let firstTap = false;
@@ -108,38 +109,25 @@ opened.then(() => {
   new ResizeObserver(() => { if (!first) placeLeader(false); first = false; }).observe(stage);
 });
 
-/* ---------- A short demonstration: a pointer runs down the names once ----------
-   Only for someone arriving from elsewhere, and it stops at their first move. */
-const ghost = $('#ghost');
+/* ---------- Once everything has loaded, the names light up in a quick run ----------
+   It shows that they respond. Only for someone arriving from elsewhere, and it
+   stops at their first move. */
 async function demonstrate() {
   if (still.matches || document.hidden || scrollY > 40 || location.hash || document.referrer.startsWith(location.origin)) return;
   let stopped = false;
-  const stop = () => { stopped = true; ghost.classList.remove('on'); };
+  const stop = () => { stopped = true; };
   $('.lists').addEventListener('pointerenter', stop, { once: true });
   for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(type, stop, { once: true, passive: true });
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-  const mouse = matchMedia('(hover: hover)').matches, names = $$('.list:not([hidden]) .pick');
-  const at = (pick) => {
-    const s = stage.getBoundingClientRect(), p = pick.getBoundingClientRect();
-    return `translate(${p.left - s.left + Math.min(p.width * 0.62, 300)}px, ${p.top - s.top + p.height * 0.55}px)`;
-  };
-  await wait(700);
-  if (stopped) return;
-  let from = at(names[0]);
-  ghost.style.transform = from;
-  if (mouse) ghost.classList.add('on');
+  const names = $$('.list:not([hidden]) .pick');
+  // every photo has to be ready, or the run would show gaps
+  await Promise.race([Promise.all(names.map((n) => $('#photo-' + n.dataset.photo).decode?.().catch(() => {}))), wait(5000).then(stop)]);
   await wait(350);
   for (const name of [...names.slice(1), names[0]]) {
     if (stopped) return;
-    const to = at(name);
-    if (mouse) animate(ghost, { transform: [from, to] }, { duration: 0.32, ease: TRAVEL });
-    from = to;
-    await wait(mouse ? 170 : 0);
-    if (stopped) return;
-    select(name);
-    await wait(620);
+    select(name, true);
+    await wait(230);
   }
-  stop();
 }
 opened.then(demonstrate);
 

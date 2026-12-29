@@ -85,9 +85,6 @@ h1{max-width:27em;font-size:20px;line-height:1.45;font-weight:400;color:var(--qu
 .leader b{position:absolute;right:-9px;top:-9px;width:18px;height:18px;border:5px solid var(--orange);border-radius:50%;background:var(--ground)}
 
 .leader:not(.set){visibility:hidden}
-.ghost{position:absolute;left:0;top:0;z-index:4;width:26px;opacity:0;pointer-events:none;transition:opacity .15s linear}
-.ghost.on{opacity:1}
-.ghost path{fill:var(--text);stroke:var(--ground);stroke-width:1.5;stroke-linejoin:round}
 
 /* ---- Opening: the words are plotted left to right ---- */
 @keyframes plot{from{clip-path:inset(-10% 100% -20% 0)}to{clip-path:inset(-10% -5% -20% 0)}}
